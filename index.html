@@ -1,0 +1,1047 @@
+<!DOCTYPE html>
+<html lang="ja" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KYOTO SHIN KALI | 真狩京都 - フィリピン伝統武術カリ</title>
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Google Fonts: Inter (英語・極太サンセリフ) & Noto Sans JP (日本語・モダンゴシック) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+  
+  <!-- Font Awesome (アイコン用) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'Noto Sans JP', 'sans-serif'],
+            display: ['Inter', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              black: '#111111',
+              dark: '#1A1A1A',
+              gray: '#F4F4F5',
+              accent: '#EA580C', // 濃いめのビビッドオレンジ（差し色）
+              accentLight: '#FF6B00', // 暗色背景上でも映える高彩度オレンジ
+              blue: '#0055FF',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* カスタムユーティリティ：デザインイメージの極太タイポグラフィ表現 */
+    .hero-kali-text {
+      font-size: clamp(5.5rem, 23vw, 24rem);
+      line-height: 0.82;
+      letter-spacing: -0.05em;
+    }
+    .vertical-text {
+      writing-mode: vertical-rl;
+    }
+    /* Tri-V 幾何学グリッド背景 */
+    .bg-grid-pattern {
+      background-size: 40px 40px;
+      background-image: 
+        linear-gradient(to right, rgba(0, 0, 0, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(0, 0, 0, 0.04) 1px, transparent 1px);
+    }
+    /* アコーディオン */
+    details > summary {
+      list-style: none;
+    }
+    details > summary::-webkit-details-marker {
+      display: none;
+    }
+  </style>
+</head>
+<body class="bg-white text-brand-black font-sans antialiased selection:bg-brand-black selection:text-white overflow-x-hidden pb-20 md:pb-0">
+
+  <!-- ==================== 1. HEADER NAVIGATION ==================== -->
+  <header class="fixed top-0 left-0 right-0 z-40 bg-white/90 backdrop-blur-md border-b border-zinc-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-8 h-16 flex items-center justify-between gap-4">
+      <!-- ロゴ -->
+      <a href="#" class="font-display font-black text-xl sm:text-2xl tracking-tighter flex items-center gap-2 whitespace-nowrap shrink-0">
+        <span>KYOTO SHIN KALI</span>
+        <span class="hidden sm:inline-block text-xs font-bold bg-brand-black text-white px-2 py-0.5 rounded whitespace-nowrap">真狩京都</span>
+      </a>
+
+      <!-- デスクトップナビ（ミニマルなスラッシュ区切りを採用） -->
+      <nav class="hidden md:flex items-center space-x-1 lg:space-x-2 text-xs font-bold tracking-wider whitespace-nowrap shrink-0">
+        <a href="#concept" class="px-2 py-1 hover:bg-zinc-100 rounded transition whitespace-nowrap">CONCEPT</a>
+        <span class="text-zinc-300">/</span>
+        <a href="#about" class="px-2 py-1 hover:bg-zinc-100 rounded transition whitespace-nowrap">ABOUT KALI</a>
+        <span class="text-zinc-300">/</span>
+        <a href="#classes" class="px-2 py-1 hover:bg-zinc-100 rounded transition whitespace-nowrap">CLASSES & FEE</a>
+        <span class="text-zinc-300">/</span>
+        <a href="#beginners" class="px-2 py-1 hover:bg-zinc-100 rounded transition whitespace-nowrap">FOR BEGINNERS</a>
+        <span class="text-zinc-300">/</span>
+        <a href="#faq" class="px-2 py-1 hover:bg-zinc-100 rounded transition whitespace-nowrap">FAQ</a>
+        <span class="text-zinc-300">/</span>
+        <a href="#contact" class="ml-2 bg-brand-black text-white px-4 py-2 rounded-full hover:bg-zinc-800 transition whitespace-nowrap shrink-0">JOIN US</a>
+      </nav>
+
+      <!-- モバイルメニューボタン -->
+      <button id="mobile-menu-btn" class="md:hidden p-2 rounded-lg hover:bg-zinc-100 focus:outline-none" aria-label="メニューを開く">
+        <i class="fa-solid fa-bars text-xl"></i>
+      </button>
+    </div>
+
+    <!-- モバイルドロワーメニュー -->
+    <div id="mobile-menu" class="hidden md:hidden bg-white border-b border-zinc-200 px-6 py-6 space-y-4">
+      <a href="#concept" class="block font-bold text-lg tracking-tight mobile-link">CONCEPT <span class="text-xs font-normal text-zinc-500 ml-2">コンセプト</span></a>
+      <a href="#about" class="block font-bold text-lg tracking-tight mobile-link">ABOUT KALI <span class="text-xs font-normal text-zinc-500 ml-2">カリとは・体系</span></a>
+      <a href="#classes" class="block font-bold text-lg tracking-tight mobile-link">CLASSES & FEE <span class="text-xs font-normal text-zinc-500 ml-2">クラス・料金</span></a>
+      <a href="#beginners" class="block font-bold text-lg tracking-tight mobile-link">FOR BEGINNERS <span class="text-xs font-normal text-zinc-500 ml-2">初めての方へ</span></a>
+      <a href="#faq" class="block font-bold text-lg tracking-tight mobile-link">FAQ <span class="text-xs font-normal text-zinc-500 ml-2">よくある質問</span></a>
+      <div class="pt-2">
+        <a href="#contact" class="block w-full text-center bg-brand-black text-white font-bold py-3.5 rounded-xl mobile-link">無料見学・体験を申し込む</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- 左右の固定エッジラベル -->
+  <div class="hidden xl:flex fixed left-4 top-1/2 -translate-y-1/2 z-30 pointer-events-none">
+    <span class="vertical-text rotate-180 text-[10px] font-bold tracking-[0.25em] text-zinc-400 whitespace-nowrap">KYOTO SHIN KALI / PTTA JAPAN</span>
+  </div>
+  <div class="hidden xl:flex fixed right-4 top-1/2 -translate-y-1/2 z-30">
+    <a href="#contact" class="vertical-text text-[10px] font-bold tracking-[0.25em] text-brand-black hover:text-zinc-500 transition whitespace-nowrap">JOIN US →</a>
+  </div>
+
+  <!-- ==================== 2. HERO SECTION (アニメーションなし・静的ビジュアル構成) ==================== -->
+  <section class="relative pt-24 pb-16 md:pt-32 md:pb-24 bg-white bg-grid-pattern border-b border-zinc-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-8">
+      
+      <!-- 上部メタ情報 -->
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-2 sm:mb-4 relative z-20">
+        <p class="font-display font-black text-xl sm:text-3xl tracking-tight whitespace-nowrap">KYOTO SHIN KALI</p>
+        <p class="text-[11px] sm:text-xs font-bold tracking-wider uppercase text-zinc-800 sm:text-right leading-tight">
+          TRADITIONAL FILIPINO MARTIAL ARTS BASED IN KYOTO<br>
+          <span class="text-zinc-500 font-medium">（京都を拠点とする伝統的なフィリピン武術カリ）</span>
+        </p>
+      </div>
+
+      <!-- メイングラフィックタイポグラフィ：KALI ＋ キャラクター重ね合わせエリア（アニメーションなし） -->
+      <div class="relative mt-6 sm:mt-4 mb-10 sm:mb-2 select-none">
+        <!-- 背景の極太文字 KALI -->
+        <h1 class="hero-kali-text font-display font-black text-brand-black text-center w-full uppercase tracking-tighter relative z-10">
+          KALI
+        </h1>
+
+        <!-- 重ねるキャラクター透過PNG (静的表示) -->
+        <div class="pointer-events-none absolute inset-x-0 -top-[34%] -bottom-[30%] sm:-top-[22%] sm:-bottom-[20%] z-30 flex justify-center items-end overflow-visible">
+          <img src="image/02.png" 
+               onerror="this.onerror=null; this.src='https://placehold.co/600x800/transparent/111111?text=image%2F02.png';"
+               alt="スティックを持つキャラクタービジュアル" 
+               class="h-full w-auto max-w-none object-contain drop-shadow-[0_6px_16px_rgba(0,0,0,0.08)]">
+        </div>
+      </div>
+
+      <!-- 下部サブタイトル＆真狩京都ロゴ（z-10 にしてキャラクターの背面に配置） -->
+      <div class="relative z-10 flex flex-col sm:flex-row sm:items-end justify-between gap-3 sm:gap-4 pt-4 sm:pt-2 border-t border-zinc-200">
+        <div class="text-xs sm:text-sm font-bold leading-snug bg-white/85 sm:bg-transparent px-1 sm:px-0 rounded">
+          <p class="tracking-wider">TRADITIONAL FILIPINO MARTIAL ARTS BASED IN KYOTO</p>
+          <p class="text-zinc-600 font-medium">（京都を拠点とする伝統的なフィリピン武術カリ）</p>
+        </div>
+        <div class="font-black text-3xl sm:text-5xl tracking-tighter text-brand-black whitespace-nowrap shrink-0 text-right">
+          真狩京都
+        </div>
+      </div>
+
+      <!-- キャッチコピー＆ビジュアルスプリットエリア -->
+      <div class="mt-12 md:mt-20 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center relative z-20">
+        <!-- 左：コピー＆CTA -->
+        <div class="lg:col-span-6 space-y-6">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-zinc-100 border border-zinc-200 text-xs font-bold">
+            <span class="w-2 h-2 rounded-full bg-brand-accent"></span>
+            <span>未経験者歓迎 / 練習用スティック無料貸出</span>
+          </div>
+          
+          <h2 class="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight leading-[1.15]">
+            知的好奇心と、<br>
+            心地よいリズムを共有する。
+          </h2>
+          
+          <p class="text-base sm:text-lg font-bold text-zinc-800">
+            実戦の機能美と、合理的な幾何学。スティックを握れば、世界が変わる。
+          </p>
+          
+          <p class="text-sm sm:text-base text-zinc-600 leading-relaxed">
+            力や体格差に頼らない、洗練されたフィリピン武術「Kali（カリ）」。<br class="hidden sm:inline">
+            殴り合いや根性論ではなく、パズルを解くように身体の理合を探求する稽古です。基礎のスティックワークから、未経験でも段階的に楽しめます。
+          </p>
+
+          <div class="pt-2 flex flex-col sm:flex-row gap-3">
+            <a href="#contact" class="inline-flex items-center justify-center gap-3 bg-brand-accent text-white font-bold text-sm sm:text-base px-7 py-4 rounded-xl hover:bg-orange-700 transition shadow-lg shadow-orange-600/20">
+              <span>木曜クラスの無料見学・体験を申し込む</span>
+              <i class="fa-solid fa-arrow-right"></i>
+            </a>
+            <a href="#classes" class="inline-flex items-center justify-center gap-2 bg-zinc-100 text-brand-black font-bold text-sm px-6 py-4 rounded-xl hover:bg-zinc-200 transition">
+              <span>JEUGIA・滋賀教室を見る</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- 右：ソリッド＆ストリート感ビジュアル（アニメーションなしの静的カード） -->
+        <div class="lg:col-span-6 grid grid-cols-2 gap-3 sm:gap-4">
+          <div class="relative rounded-2xl overflow-hidden bg-zinc-900 aspect-[4/5]">
+            <img src="https://images.unsplash.com/photo-1555597673-b21d5c935865?auto=format&fit=crop&w=800&q=80" 
+                 onerror="this.src='https://placehold.co/600x750/111111/FFFFFF?text=GEOMETRIC+DRILL'"
+                 alt="シャープなスティックの構えと幾何学的ドリル" 
+                 class="w-full h-full object-cover opacity-85 grayscale contrast-125">
+            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent"></div>
+            <div class="absolute bottom-4 left-4 right-4 text-white">
+              <span class="text-[10px] font-mono uppercase tracking-widest text-zinc-300 block mb-1">01 / FUNCTIONAL BEAUTY</span>
+              <p class="text-sm font-bold leading-snug">角度とリズムを操る<br>合理的な幾何学ドリル</p>
+            </div>
+          </div>
+
+          <div class="relative rounded-2xl overflow-hidden bg-zinc-100 aspect-[4/5] mt-6 sm:mt-10">
+            <img src="https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?auto=format&fit=crop&w=800&q=80" 
+                 onerror="this.src='https://placehold.co/600x750/E4E4E7/111111?text=FLAT+COMMUNITY'"
+                 alt="和やかな雰囲気でのフォーム確認" 
+                 class="w-full h-full object-cover">
+            <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent"></div>
+            <div class="absolute bottom-4 left-4 right-4 text-white">
+              <span class="text-[10px] font-mono uppercase tracking-widest text-brand-accentLight block mb-1">02 / INTELLECTUAL COMMUNITY</span>
+              <p class="text-sm font-bold leading-snug">怒号・根性論ゼロ。<br>大人の知的な探究の場</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ==================== 3. CONCEPT (なぜ今、KALIなのか) ==================== -->
+  <section id="concept" class="py-16 md:py-24 bg-zinc-50 border-b border-zinc-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-8">
+      <div class="max-w-3xl">
+        <span class="font-mono text-xs font-bold tracking-widest uppercase text-zinc-500">01 // NEW STANDARD OF MARTIAL ARTS</span>
+        <h2 class="mt-2 text-2xl sm:text-4xl font-black tracking-tight">
+          「気合と根性」ではなく、<br>
+          知性と身体操作のカルチャーへ。
+        </h2>
+        <p class="mt-4 text-zinc-600 text-sm sm:text-base leading-relaxed">
+          従来の格闘技道場にある「怖い・痛そう・厳しい上下関係」といったハードルを取り払い、ストリートカルチャーや現代的なフィットネス感覚で楽しめる洗練されたコミュニティを目指しています。
+        </p>
+      </div>
+
+      <!-- 3つの特徴カード -->
+      <div class="mt-10 grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="bg-white p-7 rounded-2xl border border-zinc-200/80 shadow-sm">
+          <div class="w-10 h-10 rounded-xl bg-brand-black text-white flex items-center justify-center font-mono font-bold text-sm mb-5">01</div>
+          <h3 class="text-lg font-bold mb-2">筋力・体格に頼らない合理性</h3>
+          <p class="text-sm text-zinc-600 leading-relaxed">
+            力と力でぶつかるのではなく、「角度・距離・タイミング」という幾何学的な理論で相手を制します。運動経験がない方や女性でも無理なく習得可能です。
+          </p>
+        </div>
+
+        <div class="bg-white p-7 rounded-2xl border border-zinc-200/80 shadow-sm">
+          <div class="w-10 h-10 rounded-xl bg-brand-black text-white flex items-center justify-center font-mono font-bold text-sm mb-5">02</div>
+          <h3 class="text-lg font-bold mb-2">映画アクション＆世界標準の実戦術</h3>
+          <p class="text-sm text-zinc-600 leading-relaxed">
+            『ジョン・ウィック』『ボーン・アイデンティティー』などの近接アクションのベースであり、世界中の軍・法執行機関でも採用されるリアルな身体操作を学べます。
+          </p>
+        </div>
+
+        <div class="bg-white p-7 rounded-2xl border border-zinc-200/80 shadow-sm">
+          <div class="w-10 h-10 rounded-xl bg-brand-black text-white flex items-center justify-center font-mono font-bold text-sm mb-5">03</div>
+          <h3 class="text-lg font-bold mb-2">文化系ノリのフラットな空気感</h3>
+          <p class="text-sm text-zinc-600 leading-relaxed">
+            厳しい上下関係や怒号は一切なし。10代〜60代までの幅広いメンバーが、パズルを解き明かすように互いの感覚をシェアしながら楽しく稽古しています。
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 4. ABOUT KALI & LINEAGE (カリとは / 体系・系譜) ==================== -->
+  <section id="about" class="py-16 md:py-24 bg-white border-b border-zinc-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+        
+        <!-- 左カラム：Kaliとは？ -->
+        <div class="lg:col-span-6 space-y-6">
+          <span class="font-mono text-xs font-bold tracking-widest uppercase text-zinc-500">02 // WHAT IS KALI (FMA)?</span>
+          <h2 class="text-2xl sm:text-4xl font-black tracking-tight">
+            武器術から素手まで繋がる、<br>
+            一貫した総合実戦武術。
+          </h2>
+          
+          <div class="space-y-4 text-sm sm:text-base text-zinc-700 leading-relaxed">
+            <p>
+              <strong>「カリ（Kali）」「エスクリマ（Escrima）」「アーニス（Arnis）」</strong>は地域や歴史による呼称の違いであり、共通のルーツを持つフィリピンの伝統的総合武術（FMA：Filipino Martial Arts）です。
+            </p>
+            <p>
+              一般的な武道とは異なり、<strong>最初に「スティック（短棒）」などの武器操作から学ぶ</strong>のが最大の特徴。武器を扱うことで「軌道の見極め」「間合い」「左右の手の連動性」が飛躍的に高まり、それがそのままナイフ術、長棍（槍）、さらには素手（エンプティハンド・護身術）へとシームレスに応用されます。
+            </p>
+          </div>
+
+          <!-- 連動システム図解 -->
+          <div class="p-6 rounded-2xl bg-zinc-100 border border-zinc-200 text-brand-black">
+            <p class="text-xs font-mono text-zinc-500 mb-4 tracking-wider">CURRICULUM & WEAPONS // すべてが同じ幾何学原理で連動</p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div class="p-3.5 rounded-xl bg-white border border-zinc-200 shadow-sm">
+                <div class="flex items-center gap-2 mb-1">
+                  <i class="fa-solid fa-wand-magic text-brand-accent text-sm"></i>
+                  <p class="text-xs font-black tracking-wide">DOUBLE & SINGLE STICK</p>
+                </div>
+                <p class="text-xs text-zinc-600 leading-relaxed">二刀流（両手での攻防・連動）および単棒（距離に応じた変化・武器解除・関節技）の基礎から応用。</p>
+              </div>
+              <div class="p-3.5 rounded-xl bg-white border border-zinc-200 shadow-sm">
+                <div class="flex items-center gap-2 mb-1">
+                  <i class="fa-solid fa-location-arrow text-brand-accent text-sm"></i>
+                  <p class="text-xs font-black tracking-wide">ESPADA Y DAGA & KNIFE</p>
+                </div>
+                <p class="text-xs text-zinc-600 leading-relaxed">長剣と短剣を併用する伝統技術や、「致命傷を負わない」ことを最優先とした対ナイフ護身術。</p>
+              </div>
+              <div class="p-3.5 rounded-xl bg-white border border-zinc-200 shadow-sm">
+                <div class="flex items-center gap-2 mb-1">
+                  <i class="fa-solid fa-staff-snake text-brand-accent text-sm"></i>
+                  <p class="text-xs font-black tracking-wide">SIBAT（長棍・槍）</p>
+                </div>
+                <p class="text-xs text-zinc-600 leading-relaxed">ロングスティックを用いた槍・長棍の操作。打撃だけでなく投げや関節技への展開も含みます。</p>
+              </div>
+              <div class="p-3.5 rounded-xl bg-white border border-zinc-200 shadow-sm">
+                <div class="flex items-center gap-2 mb-1">
+                  <i class="fa-solid fa-hand-fist text-brand-accent text-sm"></i>
+                  <p class="text-xs font-black tracking-wide">PANGAMOT & EVERYDAY ITEMS</p>
+                </div>
+                <p class="text-xs text-zinc-600 leading-relaxed">武器術を応用した素手技術（パンガモット）や、鞄・スマホ・スカーフなど身の回りの日用品での護身応用。</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 右カラム：PTTA / Shin Kali 京都支部の正統な系譜 -->
+        <div class="lg:col-span-6 bg-zinc-50 p-6 sm:p-8 rounded-2xl border border-zinc-200 flex flex-col justify-between">
+          <div>
+            <span class="inline-block px-2.5 py-1 rounded bg-brand-black text-white font-mono text-[11px] font-bold mb-3">OFFICIAL LINEAGE</span>
+            <h3 class="text-xl sm:text-2xl font-black tracking-tight mb-3">
+              PTTA / Shin Kali（真狩）京都支部について
+            </h3>
+            <p class="text-sm text-zinc-600 leading-relaxed mb-6">
+              当支部は、フィリピン伝統武術「Pekiti-Tirsia Kali（ペキティ・ティルシア・カリ）」の正統な系譜を受け継ぎ、現代の幾何学メソッドへと体系化した国際組織<strong>「PTTA」</strong>の日本支部<strong>「Shin Kali（真狩）」</strong>の京都拠点です。2013年1月より京都で活動を開始し、東京本部や名古屋・大阪・広島の各支部とも連携しながら、世界標準のカリキュラムを論理的に指導しています。
+            </p>
+
+            <!-- 系統ツリー -->
+            <div class="space-y-3 border-l-2 border-brand-black pl-4 ml-1 text-sm">
+              <div>
+                <p class="text-[11px] font-mono text-zinc-500">ROOTS & MODERNIZATION</p>
+                <p class="font-bold text-zinc-900">Pekiti-Tirsia Kali（トルタル家 創始）</p>
+                <p class="text-xs text-zinc-600">宗家：故グランド・トゥホン・レオ・T・ガヘ・ジュニア</p>
+              </div>
+              <div class="pt-2">
+                <p class="text-[11px] font-mono text-zinc-500">INTERNATIONAL ORGANIZATION</p>
+                <p class="font-bold text-zinc-900">PTTA（Pekiti-Tirsia Tactical Association）</p>
+                <p class="text-xs text-zinc-600">代表：グランド・トゥホン・ジャレッド・ウィホンギ<br>幾何学メソッド「Tri-V Formula」を体系化</p>
+              </div>
+              <div class="pt-2">
+                <p class="text-[11px] font-mono text-zinc-500">JAPAN HEADQUARTERS (SINCE 2008)</p>
+                <p class="font-bold text-zinc-900">真狩（Shin Kali / PTTA Japan）</p>
+                <p class="text-xs text-zinc-600">2008年 トゥホン・E（Tuhon Eain 'E' Floresca）が日本創設<br>東京本部・京都・名古屋・大阪・徳島・広島などで展開</p>
+              </div>
+              <div class="pt-2 bg-white p-3 rounded-xl border border-brand-accent/40">
+                <p class="text-[11px] font-mono text-brand-accent font-bold">KYOTO CHAPTER // SINCE 2013</p>
+                <p class="font-black text-brand-black">KYOTO SHIN KALI（真狩京都）</p>
+                <p class="text-xs text-zinc-600">2013年1月活動開始。東京本部からのトップ講師招聘セミナー（年1〜2回）や京都での昇級試験も実施</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- 講師・インストラクター紹介ブロック -->
+      <div class="mt-12 pt-12 border-t border-zinc-200">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-6">
+          <div>
+            <span class="font-mono text-xs font-bold tracking-widest uppercase text-brand-accent">INSTRUCTORS // 講師紹介</span>
+            <h3 class="mt-1 text-xl sm:text-2xl font-black tracking-tight">指導スタッフ・インストラクター</h3>
+          </div>
+          <p class="text-xs text-zinc-500">未経験者から経験者まで、一人ひとりのペースに合わせて丁寧にサポートします。</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <!-- 京都支部 代表 -->
+          <div class="bg-zinc-50 rounded-2xl border border-zinc-200 p-6 flex flex-col sm:flex-row gap-5 items-start">
+            <div class="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl bg-zinc-200 overflow-hidden shrink-0 border border-zinc-300">
+              <img src="https://placehold.co/240x240/F4F4F5/111111?text=KYOTO+REP" alt="京都支部 代表" class="w-full h-full object-cover">
+            </div>
+            <div class="space-y-2">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="px-2.5 py-0.5 rounded bg-brand-black text-white text-[11px] font-bold">京都グループ代表・メイン講師</span>
+                <span class="font-mono text-[11px] text-zinc-500">PTTA / SHIN KALI KYOTO</span>
+              </div>
+              <h4 class="text-lg font-black text-brand-black">京都支部 代表</h4>
+              <p class="text-xs sm:text-sm text-zinc-600 leading-relaxed">
+                2013年より京都グループを主宰。木曜メインクラスおよびJEUGIAカルチャー教室（洛南・洛北）の指導を担当。「誰でも理屈で納得して動けるようになる」ことを大切にし、初めてスティックを握る方にも分かりやすく基礎から伝えています。
+              </p>
+              <div class="pt-1 flex flex-wrap gap-1.5 text-[11px] font-bold text-zinc-700">
+                <span class="px-2 py-0.5 rounded bg-white border border-zinc-200">木曜メインクラス</span>
+                <span class="px-2 py-0.5 rounded bg-white border border-zinc-200">JEUGIA洛南・洛北</span>
+                <span class="px-2 py-0.5 rounded bg-white border border-zinc-200">滋賀サテライト教室</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- 京都支部 副代表（木曜のみ） -->
+          <div class="bg-zinc-50 rounded-2xl border border-zinc-200 p-6 flex flex-col sm:flex-row gap-5 items-start">
+            <div class="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl bg-zinc-200 overflow-hidden shrink-0 border border-zinc-300">
+              <img src="https://placehold.co/240x240/F4F4F5/111111?text=VICE+REP" alt="京都支部 副代表" class="w-full h-full object-cover">
+            </div>
+            <div class="space-y-2">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="px-2.5 py-0.5 rounded bg-brand-accent text-white text-[11px] font-bold">京都グループ副代表・講師</span>
+                <span class="font-mono text-[11px] text-zinc-500">THURSDAY CLASS</span>
+              </div>
+              <h4 class="text-lg font-black text-brand-black">京都支部 副代表</h4>
+              <p class="text-xs sm:text-sm text-zinc-600 leading-relaxed">
+                木曜メインクラスの指導・運営サポートを担当。基礎の反復ドリルから対人での距離感・リズムの掴み方まで、初めての方でもリラックスして練習に取り組めるよう丁寧にフォローします。
+              </p>
+              <div class="pt-1 flex flex-wrap gap-1.5 text-[11px] font-bold text-zinc-700">
+                <span class="px-2 py-0.5 rounded bg-white border border-zinc-200">木曜メインクラス専任</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ==================== 5. CLASSES & FEE (選べる3つの活動拠点＆料金) ==================== -->
+  <section id="classes" class="py-16 md:py-24 bg-zinc-50 border-b border-zinc-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
+        <div>
+          <span class="font-mono text-xs font-bold tracking-widest uppercase text-zinc-500">03 // CLASSES & SYSTEM</span>
+          <h2 class="mt-2 text-2xl sm:text-4xl font-black tracking-tight">
+            ライフスタイルに合わせて選べる<br>
+            3つの活動拠点・料金システム
+          </h2>
+        </div>
+        <p class="text-sm text-zinc-600 max-w-md">
+          まずは商業施設内のカルチャーセンターで気軽に始め、より深く学びたくなったら木曜メインクラスへステップアップすることも可能です。
+        </p>
+      </div>
+
+      <!-- 3拠点カード -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        
+        <!-- A. 木曜メインクラス -->
+        <div class="bg-white rounded-2xl border-2 border-brand-black p-6 sm:p-8 flex flex-col justify-between relative shadow-md">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <span class="px-3 py-1 rounded-full bg-brand-black text-white text-xs font-bold">京都グループ直営・メイン</span>
+              <span class="font-mono text-xs font-bold text-zinc-500">THU / NIGHT</span>
+            </div>
+            <h3 class="text-2xl font-black mb-2">木曜メインクラス</h3>
+            <p class="text-sm text-zinc-600 mb-6">
+              PTTA / Shin Kaliのカリキュラムを基礎から応用まで本格的に学べるメイン道場。未経験者も基礎から丁寧に指導します。
+            </p>
+
+            <div class="space-y-3 text-sm border-t border-zinc-100 pt-4 mb-6">
+              <div class="flex justify-between">
+                <span class="text-zinc-500">開催日時</span>
+                <span class="font-bold">毎週木曜日 夜間</span>
+              </div>
+              <div class="flex justify-between">
+                <span class="text-zinc-500">場所</span>
+                <span class="font-bold">京都駅から徒歩約10分の施設</span>
+              </div>
+              <div class="flex justify-between">
+                <span class="text-zinc-500">入会金</span>
+                <span class="font-bold text-brand-accent">0円 <span class="text-xs font-normal text-zinc-500">（※別途スポーツ安全保険加入）</span></span>
+              </div>
+              <div class="flex justify-between items-baseline">
+                <span class="text-zinc-500">参加費（都度払い）</span>
+                <span class="text-xl font-black">1,000<span class="text-xs font-bold ml-0.5">円 / 回</span></span>
+              </div>
+              <p class="text-xs text-zinc-500 pt-1">
+                ※月謝制ではなく参加した回のみのお支払いです。お忙しい月も無理なく続けられます。
+              </p>
+            </div>
+          </div>
+
+          <a href="#contact" class="block w-full text-center bg-brand-accent hover:bg-orange-700 text-white font-bold py-3.5 rounded-xl transition text-sm">
+            木曜クラスの見学・体験予約
+          </a>
+        </div>
+
+        <!-- B. JEUGIAカルチャー教室（洛南・洛北） -->
+        <div class="bg-white rounded-2xl border border-zinc-200 p-6 sm:p-8 flex flex-col justify-between shadow-sm">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <span class="px-3 py-1 rounded-full bg-zinc-100 text-zinc-800 text-xs font-bold">定期カルチャー講座</span>
+              <span class="font-mono text-xs font-bold text-zinc-500">SUN & WED</span>
+            </div>
+            <h3 class="text-2xl font-black mb-2">JEUGIAカルチャー教室</h3>
+            <p class="text-sm text-zinc-600 mb-6">
+              大型商業施設内で気軽に習慣化できる定期講座。平日の仕事帰りや週末のショッピングついでに通いやすい環境です。
+            </p>
+
+            <div class="space-y-4 text-sm border-t border-zinc-100 pt-4 mb-6">
+              <div class="p-3 rounded-xl bg-zinc-50">
+                <p class="font-bold text-brand-black">■ 洛南教室（日曜クラス）</p>
+                <p class="text-xs text-zinc-600 mt-0.5">イオン洛南ショッピングセンター内 JEUGIAカルチャーセンター洛南</p>
+              </div>
+              <div class="p-3 rounded-xl bg-zinc-50">
+                <p class="font-bold text-brand-black">■ 洛北教室（水曜クラス）</p>
+                <p class="text-xs text-zinc-600 mt-0.5">洛北阪急スクエア内 JEUGIAカルチャーセンター洛北</p>
+              </div>
+              <p class="text-xs text-zinc-500">
+                ※受講料・入会金・体験申込は各JEUGIAカルチャーセンターの規定および公式窓口に準じます。
+              </p>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2">
+            <a href="https://culture.jeugia.co.jp/" target="_blank" rel="noopener noreferrer" class="text-center bg-zinc-100 hover:bg-zinc-200 text-brand-black font-bold py-3 px-2 rounded-xl transition text-xs">
+              洛南教室の詳細 <i class="fa-solid fa-arrow-up-right-from-square ml-1"></i>
+            </a>
+            <a href="https://culture.jeugia.co.jp/" target="_blank" rel="noopener noreferrer" class="text-center bg-zinc-100 hover:bg-zinc-200 text-brand-black font-bold py-3 px-2 rounded-xl transition text-xs">
+              洛北教室の詳細 <i class="fa-solid fa-arrow-up-right-from-square ml-1"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- C. 滋賀教室（不定期サテライト） -->
+        <div class="bg-white rounded-2xl border border-zinc-200 p-6 sm:p-8 flex flex-col justify-between shadow-sm">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <span class="px-3 py-1 rounded-full bg-zinc-100 text-zinc-800 text-xs font-bold">不定期サテライト開催</span>
+              <span class="font-mono text-xs font-bold text-zinc-500">SHIGA AREA</span>
+            </div>
+            <h3 class="text-2xl font-black mb-2">滋賀教室（大津・草津周辺）</h3>
+            <p class="text-sm text-zinc-600 mb-6">
+              滋賀エリアにお住まいの方や、週末に集中して反復ドリルを行いたい方向けのサテライト稽古。土日祝の日中を中心に不定期開催しています。
+            </p>
+
+            <div class="space-y-3 text-sm border-t border-zinc-100 pt-4 mb-6">
+              <div class="flex justify-between">
+                <span class="text-zinc-500">開催日時</span>
+                <span class="font-bold">不定期（土日祝の日中中心）</span>
+              </div>
+              <div class="flex justify-between">
+                <span class="text-zinc-500">場所</span>
+                <span class="font-bold">大津・草津周辺の公共施設</span>
+              </div>
+              <div class="flex justify-between items-baseline">
+                <span class="text-zinc-500">都度参加費</span>
+                <span class="text-xl font-black">500<span class="text-xs font-bold ml-0.5">円 / 回</span></span>
+              </div>
+              <p class="text-xs text-zinc-500 pt-1">
+                ※開催日程は決定次第ご案内します。次回開催通知をご希望の方はフォームよりご連絡ください。
+              </p>
+            </div>
+          </div>
+
+          <a href="#contact" class="block w-full text-center border-2 border-brand-black text-brand-black hover:bg-brand-black hover:text-white font-bold py-3 rounded-xl transition text-sm">
+            滋賀教室の開催案内を受け取る
+          </a>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 6. FOR BEGINNERS (初めての方へ・持ち物・3ステップ) ==================== -->
+  <section id="beginners" class="py-16 md:py-24 bg-white border-b border-zinc-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+        
+        <!-- 左：導入メッセージ＆体験3ステップ -->
+        <div class="lg:col-span-6 space-y-8">
+          <div>
+            <span class="font-mono text-xs font-bold tracking-widest uppercase text-zinc-500">04 // FIRST TIME GUIDE</span>
+            <h2 class="mt-2 text-2xl sm:text-4xl font-black tracking-tight">
+              特別な体力も、経験も不要。<br>
+              手ぶらで気軽にお越しください。
+            </h2>
+            <p class="mt-4 text-sm sm:text-base text-zinc-600 leading-relaxed">
+              京都Shin Kaliに参加される方の多くは、格闘技や武術にまったく触れたことがない未経験からのスタートです。「ちょっと体を動かしたい」「アクション映画が好き」「合理的な護身術に興味がある」など、きっかけは何でも構いません。
+            </p>
+          </div>
+
+          <!-- 3ステップ -->
+          <div class="space-y-4">
+            <h3 class="text-sm font-mono font-bold uppercase tracking-wider text-zinc-400">TRIAL FLOW // 体験・見学の3ステップ</h3>
+            
+            <div class="flex gap-4 p-4 rounded-xl bg-zinc-50 border border-zinc-200/70">
+              <div class="font-display font-black text-2xl text-zinc-300">01</div>
+              <div>
+                <h4 class="font-bold text-base">フォームから簡単予約</h4>
+                <p class="text-xs sm:text-sm text-zinc-600 mt-1">本ページ下部のフォームより「見学」または「体験」を選択し、希望日をお送りください。</p>
+              </div>
+            </div>
+
+            <div class="flex gap-4 p-4 rounded-xl bg-zinc-50 border border-zinc-200/70">
+              <div class="font-display font-black text-2xl text-zinc-300">02</div>
+              <div>
+                <h4 class="font-bold text-base">手ぶらで来場（スティック無料貸出）</h4>
+                <p class="text-xs sm:text-sm text-zinc-600 mt-1">開始10〜15分前にお越しください。練習用スティックは無料でお貸し出しします。</p>
+              </div>
+            </div>
+
+            <div class="flex gap-4 p-4 rounded-xl bg-zinc-50 border border-zinc-200/70">
+              <div class="font-display font-black text-2xl text-zinc-300">03</div>
+              <div>
+                <h4 class="font-bold text-base">基礎からスティックを振ってみる</h4>
+                <p class="text-xs sm:text-sm text-zinc-600 mt-1">握り方や基本軌道からゆっくり体験。無理な勧誘やその場での入会強要は一切ありません。</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 右：持ち物リスト＆安全対策 -->
+        <div class="lg:col-span-6 space-y-6">
+          <!-- 持ち物ボックス -->
+          <div class="p-6 sm:p-8 rounded-2xl bg-zinc-50 border border-zinc-200 text-brand-black">
+            <h3 class="text-lg font-bold mb-5 flex items-center gap-2">
+              <i class="fa-solid fa-bag-shopping text-brand-accent"></i>
+              <span>体験・見学時の持ち物</span>
+            </h3>
+            <ul class="space-y-4 text-sm">
+              <li class="flex items-start gap-3 pb-3 border-b border-zinc-200">
+                <i class="fa-solid fa-shirt text-zinc-500 mt-1"></i>
+                <div>
+                  <span class="font-bold block">動きやすい服装</span>
+                  <span class="text-xs text-zinc-600">Tシャツ、ジャージ、トレーニングウェアなど普段着に近い運動着でOKです。</span>
+                </div>
+              </li>
+              <li class="flex items-start gap-3 pb-3 border-b border-zinc-200">
+                <i class="fa-solid fa-shoe-prints text-zinc-500 mt-1"></i>
+                <div>
+                  <span class="font-bold block">室内履き（スニーカー・運動靴）</span>
+                  <span class="text-xs text-zinc-600">靴底をきれいに拭いた外履きでも構いません。</span>
+                </div>
+              </li>
+              <li class="flex items-start gap-3 pb-3 border-b border-zinc-200">
+                <i class="fa-solid fa-wand-sparkles text-brand-accent mt-1"></i>
+                <div>
+                  <span class="font-bold text-brand-accent block">練習用スティック（無料貸出あり）</span>
+                  <span class="text-xs text-zinc-700">体験時は手ぶらでお越しいただけます。マイスティックの購入は入会後にご案内します。</span>
+                </div>
+              </li>
+              <li class="flex items-start gap-3">
+                <i class="fa-solid fa-bottle-water text-zinc-500 mt-1"></i>
+                <div>
+                  <span class="font-bold block">水分補給用の飲み物・タオル</span>
+                  <span class="text-xs text-zinc-600">こまめに休憩を取りながら進めます。</span>
+                </div>
+              </li>
+            </ul>
+          </div>
+
+          <!-- 安全への取り組み -->
+          <div class="p-6 rounded-2xl bg-white border border-zinc-200 shadow-sm">
+            <h4 class="font-bold text-sm mb-2 flex items-center gap-2">
+              <i class="fa-solid fa-shield-halved text-brand-accent"></i>
+              <span>安全最優先のコントロールと防具着用</span>
+            </h4>
+            <p class="text-xs sm:text-sm text-zinc-600 leading-relaxed">
+              スピードや打撃の強さは相手のレベルに合わせてコントロールして行います。接触や不意の事故を防ぐため、アイガードや防具の着用、およびスポーツ安全保険への加入（木曜クラス）を徹底し、日常や仕事に影響が出ない安全第一の稽古を行っています。
+            </p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 7. FAQ (よくある質問) ==================== -->
+  <section id="faq" class="py-16 md:py-24 bg-zinc-50 border-b border-zinc-200">
+    <div class="max-w-4xl mx-auto px-4 sm:px-8">
+      <div class="text-center mb-12">
+        <span class="font-mono text-xs font-bold tracking-widest uppercase text-zinc-500">05 // Q & A</span>
+        <h2 class="mt-2 text-2xl sm:text-4xl font-black tracking-tight">よくある質問</h2>
+      </div>
+
+      <div class="space-y-3">
+        <!-- Q1 -->
+        <details class="group bg-white rounded-2xl border border-zinc-200 open:shadow-sm transition">
+          <summary class="flex items-center justify-between p-5 sm:p-6 cursor-pointer font-bold text-sm sm:text-base">
+            <span>Q. 格闘技・武術が完全に未経験ですが、ついていけますか？</span>
+            <span class="ml-4 w-7 h-7 rounded-full bg-zinc-200 group-open:bg-brand-black group-open:text-white flex items-center justify-center text-xs transition">
+              <i class="fa-solid fa-plus group-open:rotate-45 transition-transform"></i>
+            </span>
+          </summary>
+          <div class="px-5 sm:px-6 pb-6 text-sm text-zinc-600 leading-relaxed border-t border-zinc-100 pt-4">
+            まったく問題ありません。構え方やスティックの握り方、足の運び方といった基礎の基礎から段階的にお伝えします。いきなり早いペースで動かすことはなく、理屈を理解しながらゆっくり反復練習を進めます。
+          </div>
+        </details>
+
+        <!-- Q2 -->
+        <details class="group bg-white rounded-2xl border border-zinc-200 open:shadow-sm transition">
+          <summary class="flex items-center justify-between p-5 sm:p-6 cursor-pointer font-bold text-sm sm:text-base">
+            <span>Q. 体力に自信がなく、運動不足ですが大丈夫でしょうか？</span>
+            <span class="ml-4 w-7 h-7 rounded-full bg-zinc-200 group-open:bg-brand-black group-open:text-white flex items-center justify-center text-xs transition">
+              <i class="fa-solid fa-plus group-open:rotate-45 transition-transform"></i>
+            </span>
+          </summary>
+          <div class="px-5 sm:px-6 pb-6 text-sm text-zinc-600 leading-relaxed border-t border-zinc-100 pt-4">
+            フィリピン武術は「腕力や心肺機能でねじ伏せる」のではなく、「角度・距離・リズムという幾何学」で動く武術です。息が切れるような激しいサーキットトレーニングや我慢比べはありません。ご自身のペースで無理なく休憩を取りながらご参加いただけます。
+          </div>
+        </details>
+
+        <!-- Q3 -->
+        <details class="group bg-white rounded-2xl border border-zinc-200 open:shadow-sm transition">
+          <summary class="flex items-center justify-between p-5 sm:p-6 cursor-pointer font-bold text-sm sm:text-base">
+            <span>Q. 女性でも参加・習得できますか？</span>
+            <span class="ml-4 w-7 h-7 rounded-full bg-zinc-200 group-open:bg-brand-black group-open:text-white flex items-center justify-center text-xs transition">
+              <i class="fa-solid fa-plus group-open:rotate-45 transition-transform"></i>
+            </span>
+          </summary>
+          <div class="px-5 sm:px-6 pb-6 text-sm text-zinc-600 leading-relaxed border-t border-zinc-100 pt-4">
+            できます。力と力が直接ぶつかり合わない身体操作が基本のため、体格差や性別によるハンデが最も出にくい武術のひとつです。護身としての合理的な身のこなしを学びたい女性の方も歓迎しています。
+          </div>
+        </details>
+
+        <!-- Q4 -->
+        <details class="group bg-white rounded-2xl border border-zinc-200 open:shadow-sm transition">
+          <summary class="flex items-center justify-between p-5 sm:p-6 cursor-pointer font-bold text-sm sm:text-base">
+            <span>Q. 年齢層や稽古場の雰囲気はどのような感じですか？</span>
+            <span class="ml-4 w-7 h-7 rounded-full bg-zinc-200 group-open:bg-brand-black group-open:text-white flex items-center justify-center text-xs transition">
+              <i class="fa-solid fa-plus group-open:rotate-45 transition-transform"></i>
+            </span>
+          </summary>
+          <div class="px-5 sm:px-6 pb-6 text-sm text-zinc-600 leading-relaxed border-t border-zinc-100 pt-4">
+            10代〜60代以上まで、学生から社会人まで幅広い年齢層が在籍しています。体育会系の厳しい上下関係や怒号などは一切なく、文化系サークルのように互いに技術の感覚をシェアし合いながら、穏やかでフラットな雰囲気で稽古しています。
+          </div>
+        </details>
+
+        <!-- Q5 -->
+        <details class="group bg-white rounded-2xl border border-zinc-200 open:shadow-sm transition">
+          <summary class="flex items-center justify-between p-5 sm:p-6 cursor-pointer font-bold text-sm sm:text-base">
+            <span>Q. 仕事で遅刻したり、休んだりしても大丈夫ですか？</span>
+            <span class="ml-4 w-7 h-7 rounded-full bg-zinc-200 group-open:bg-brand-black group-open:text-white flex items-center justify-center text-xs transition">
+              <i class="fa-solid fa-plus group-open:rotate-45 transition-transform"></i>
+            </span>
+          </summary>
+          <div class="px-5 sm:px-6 pb-6 text-sm text-zinc-600 leading-relaxed border-t border-zinc-100 pt-4">
+            メンバーは社会人が中心ですので、参加時間や頻度は各自にお任せしています。都合がつかない週はお休みいただいて問題ありませんし、参加された回のみの都度払い制です。（※初めての方向けの基本指導は開始時間から行いますので、初回のみなるべく開始時間にお越しください）
+          </div>
+        </details>
+
+        <!-- Q6 -->
+        <details class="group bg-white rounded-2xl border border-zinc-200 open:shadow-sm transition">
+          <summary class="flex items-center justify-between p-5 sm:p-6 cursor-pointer font-bold text-sm sm:text-base">
+            <span>Q. 昇級試験や、本部講師の特別セミナーなどはありますか？</span>
+            <span class="ml-4 w-7 h-7 rounded-full bg-zinc-200 group-open:bg-brand-black group-open:text-white flex items-center justify-center text-xs transition">
+              <i class="fa-solid fa-plus group-open:rotate-45 transition-transform"></i>
+            </span>
+          </summary>
+          <div class="px-5 sm:px-6 pb-6 text-sm text-zinc-600 leading-relaxed border-t border-zinc-100 pt-4">
+            はい、年に1〜2回、東京本部等からトップインストラクターを京都にお招きして特別セミナーを開催しています。また、本来は東京本部で行われる昇級試験も、京都で受験できる体制（年2回予定）を整えています。
+          </div>
+        </details>
+
+        <!-- Q7 -->
+        <details class="group bg-white rounded-2xl border border-zinc-200 open:shadow-sm transition">
+          <summary class="flex items-center justify-between p-5 sm:p-6 cursor-pointer font-bold text-sm sm:text-base">
+            <span>Q. 怪我のリスクや、痛いスパーリングはありますか？喧嘩に使えますか？</span>
+            <span class="ml-4 w-7 h-7 rounded-full bg-zinc-200 group-open:bg-brand-black group-open:text-white flex items-center justify-center text-xs transition">
+              <i class="fa-solid fa-plus group-open:rotate-45 transition-transform"></i>
+            </span>
+          </summary>
+          <div class="px-5 sm:px-6 pb-6 text-sm text-zinc-600 leading-relaxed border-t border-zinc-100 pt-4">
+            殴り合って我慢するような過激な練習はありません。コントロールされたスピードでの反復ドリルを中心に、日常や仕事に影響が出ないよう安全第一で進めます（なお、喧嘩や暴力目的の方への指導は一切お断りしております）。<br>
+            また、万全を期すため「防具・アイガードの装着」および「スポーツ安全保険の加入必須」としております。木曜メインクラスの月末ライトスパーリング（防具着用）も完全自由参加ですので、ご自身のペースに合わせて見学や通常ドリルに回ることも可能です。
+          </div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 8. CONTACT / TRIAL FORM (見学・体験申し込み) ==================== -->
+  <section id="contact" class="py-16 md:py-24 bg-white">
+    <div class="max-w-3xl mx-auto px-4 sm:px-8">
+      <div class="text-center mb-10">
+        <span class="font-mono text-xs font-bold tracking-widest uppercase text-zinc-500">06 // JOIN US</span>
+        <h2 class="mt-2 text-2xl sm:text-4xl font-black tracking-tight">見学・体験申し込み</h2>
+        <p class="mt-3 text-sm text-zinc-600">
+          まずは「スティックを振る面白さ」と「場の空気感」を確かめに来てください。<br class="hidden sm:inline">
+          ※JEUGIAカルチャー教室への体験申込は、各カルチャーセンター窓口より直接お手続きください。
+        </p>
+      </div>
+
+      <!-- フォーム本体 -->
+      <form id="trial-form" class="bg-white p-6 sm:p-10 rounded-3xl border border-zinc-200 shadow-sm space-y-6">
+        
+        <!-- お名前 -->
+        <div>
+          <label for="name" class="block text-sm font-bold mb-2">
+            お名前 <span class="ml-1 text-[11px] bg-brand-black text-white px-2 py-0.5 rounded">必須</span>
+          </label>
+          <input type="text" id="name" name="name" required placeholder="例：京都 太郎"
+                 class="w-full px-4 py-3 rounded-xl border border-zinc-300 focus:border-brand-black focus:ring-2 focus:ring-brand-black/10 outline-none transition text-sm">
+        </div>
+
+        <!-- メールアドレス & 電話番号 -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label for="email" class="block text-sm font-bold mb-2">
+              メールアドレス <span class="ml-1 text-[11px] bg-brand-black text-white px-2 py-0.5 rounded">必須</span>
+            </label>
+            <input type="email" id="email" name="email" required placeholder="example@email.com"
+                   class="w-full px-4 py-3 rounded-xl border border-zinc-300 focus:border-brand-black focus:ring-2 focus:ring-brand-black/10 outline-none transition text-sm">
+          </div>
+          <div>
+            <label for="phone" class="block text-sm font-bold mb-2">
+              電話番号 <span class="ml-1 text-[11px] bg-zinc-200 text-zinc-600 px-2 py-0.5 rounded">任意</span>
+            </label>
+            <input type="tel" id="phone" name="phone" placeholder="090-0000-0000"
+                   class="w-full px-4 py-3 rounded-xl border border-zinc-300 focus:border-brand-black focus:ring-2 focus:ring-brand-black/10 outline-none transition text-sm">
+          </div>
+        </div>
+
+        <!-- ご希望のクラス・教室 -->
+        <div>
+          <span class="block text-sm font-bold mb-2">
+            ご希望のクラス・教室 <span class="ml-1 text-[11px] bg-brand-black text-white px-2 py-0.5 rounded">必須</span>
+          </span>
+          <div class="space-y-2">
+            <label class="flex items-center gap-3 p-3.5 rounded-xl border border-zinc-200 hover:bg-zinc-50 cursor-pointer transition">
+              <input type="radio" name="class_choice" value="木曜メインクラス（京都直営）" required checked class="w-4 h-4 accent-brand-black">
+              <span class="text-sm font-medium">木曜メインクラス（京都直営）</span>
+            </label>
+            <label class="flex items-center gap-3 p-3.5 rounded-xl border border-zinc-200 hover:bg-zinc-50 cursor-pointer transition">
+              <input type="radio" name="class_choice" value="滋賀教室（開催情報の配信・日程相談を希望）" class="w-4 h-4 accent-brand-black">
+              <span class="text-sm font-medium">滋賀教室（開催情報の配信・日程相談を希望）</span>
+            </label>
+            <label class="flex items-center gap-3 p-3.5 rounded-xl border border-zinc-200 hover:bg-zinc-50 cursor-pointer transition">
+              <input type="radio" name="class_choice" value="その他・まずは相談したい" class="w-4 h-4 accent-brand-black">
+              <span class="text-sm font-medium">その他・まずは相談したい</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- 参加希望日 & 参加形態 -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label for="date" class="block text-sm font-bold mb-2">
+              参加希望日（第1希望） <span class="ml-1 text-[11px] bg-brand-black text-white px-2 py-0.5 rounded">必須</span>
+            </label>
+            <input type="date" id="date" name="date" required
+                   class="w-full px-4 py-3 rounded-xl border border-zinc-300 focus:border-brand-black focus:ring-2 focus:ring-brand-black/10 outline-none transition text-sm">
+          </div>
+          <div>
+            <label for="style" class="block text-sm font-bold mb-2">
+              ご希望の参加形態 <span class="ml-1 text-[11px] bg-brand-black text-white px-2 py-0.5 rounded">必須</span>
+            </label>
+            <select id="style" name="style" required
+                    class="w-full px-4 py-3 rounded-xl border border-zinc-300 focus:border-brand-black focus:ring-2 focus:ring-brand-black/10 outline-none transition text-sm bg-white">
+              <option value="体験参加（スティック無料貸出）">体験参加（スティック無料貸出）</option>
+              <option value="見学のみ">見学のみ</option>
+              <option value="開催情報の問い合わせ">開催情報の問い合わせ（滋賀教室など）</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- 運動・武道経験の有無 -->
+        <div>
+          <label for="experience" class="block text-sm font-bold mb-2">
+            運動・武道経験の有無 <span class="ml-1 text-[11px] bg-zinc-200 text-zinc-600 px-2 py-0.5 rounded">任意</span>
+          </label>
+          <input type="text" id="experience" name="experience" placeholder="例：まったくの未経験、学生時代にバスケ部、など"
+                 class="w-full px-4 py-3 rounded-xl border border-zinc-300 focus:border-brand-black focus:ring-2 focus:ring-brand-black/10 outline-none transition text-sm">
+        </div>
+
+        <!-- 興味を持ったきっかけ・ご質問 -->
+        <div>
+          <label for="message" class="block text-sm font-bold mb-2">
+            興味を持ったきっかけ・ご質問など <span class="ml-1 text-[11px] bg-brand-black text-white px-2 py-0.5 rounded">必須</span>
+          </label>
+          <textarea id="message" name="message" rows="4" required placeholder="カリに興味を持ったきっかけや、不安な点・ご質問などをご自由にお書きください。（例：映画を見て興味を持ちました／運動不足解消に始めてみたいです 等）"
+                    class="w-full px-4 py-3 rounded-xl border border-zinc-300 focus:border-brand-black focus:ring-2 focus:ring-brand-black/10 outline-none transition text-sm"></textarea>
+        </div>
+
+        <!-- 送信ボタン -->
+        <button type="submit" class="w-full bg-brand-accent text-white font-bold py-4 rounded-xl hover:bg-orange-700 transition text-base shadow-lg shadow-orange-600/20 flex items-center justify-center gap-2">
+          <span>この内容で見学・体験を申し込む</span>
+          <i class="fa-solid fa-paper-plane text-sm"></i>
+        </button>
+      </form>
+
+      <!-- 送信完了メッセージボックス -->
+      <div id="form-success-modal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-md w-full p-8 text-center shadow-2xl">
+          <div class="w-14 h-14 rounded-full bg-orange-100 text-brand-accent flex items-center justify-center text-2xl mx-auto mb-4">
+            <i class="fa-solid fa-check"></i>
+          </div>
+          <h3 class="text-xl font-black mb-2">お申し込みありがとうございます！</h3>
+          <p class="text-sm text-zinc-600 leading-relaxed mb-6">
+            （※サンプルサイトのため実際の送信は行われません）<br>
+            担当者より24時間以内に、当日の会場詳細と持ち物についてメールにてご案内いたします。
+          </p>
+          <button id="close-modal-btn" class="w-full bg-brand-black text-white font-bold py-3.5 rounded-xl hover:bg-zinc-800 transition text-sm">
+            閉じる
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 他Sample -->
+  <section>
+    <div style="width: 100%;text-align: center;margin: 20px;">
+    <h2 class="mt-2 text-2xl sm:text-4xl font-black tracking-tight">他Sample(雰囲気 雰囲気)</h2>
+    <ul class="sample-list">
+  <li><a href="other/index01.html" target="_blank">Sample1</a></li>
+  <li><a href="other/index02.html" target="_blank">Sample2</a></li>
+  <li><a href="other/index03.html" target="_blank">Sample3</a></li>
+  <li><a href="other/index04.html" target="_blank">Sample4</a></li>
+  <li><a href="other/index05.html" target="_blank">Sample5</a></li>
+  <li><a href="other/index06.html" target="_blank">Sample6</a></li>
+  <li><a href="other/index07.html" target="_blank">Sample7</a></li>
+  <li><a href="other/index08.html" target="_blank">Sample8</a></li>
+  <li><a href="other/index09.html" target="_blank">Sample9</a></li>
+  <li><a href="other/index10.html" target="_blank">Sample10</a></li>
+  <li><a href="other/index11.html" target="_blank">Sample11</a></li>
+  <li><a href="other/index12.html" target="_blank">Sample12</a></li>
+  <li><a href="other/index13.html" target="_blank">Sample13</a></li>
+  <li><a href="other/index14.html" target="_blank">Sample14</a></li>
+    </ul>
+    </div>
+<style>
+  .sample-list {
+    margin: 20px;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    max-width: 480px;
+  }
+
+  .sample-list a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    background-color: #C24115;
+    color: #ffffff;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 16px;
+    padding: 10px 24px;
+    border-radius: 9999px;
+    transition: opacity 0.2s, transform 0.2s;
+  }
+
+  /* 左側の白い丸アイコン */
+  .sample-list a::before {
+    content: "";
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    background-color: #ffffff;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  /* 右側の矢印（＞） */
+  .sample-list a::after {
+    content: "";
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    border-top: 2.5px solid #ffffff;
+    border-right: 2.5px solid #ffffff;
+    transform: rotate(45deg);
+    flex-shrink: 0;
+  }
+
+  .sample-list a:hover {
+    opacity: 0.85;
+  }
+</style>
+  </section>
+
+  <!-- ==================== 10. FOOTER ==================== -->
+  <footer class="bg-white border-t border-zinc-200 py-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+      <div>
+        <p class="font-display font-black text-2xl tracking-tighter flex items-center gap-2 flex-wrap">
+          <span class="whitespace-nowrap">KYOTO SHIN KALI</span>
+          <span class="text-base font-black whitespace-nowrap">真狩京都</span>
+        </p>
+        <p class="text-xs text-zinc-500 mt-1">PTTA (Pekiti-Tirsia Tactical Association) / Shin Kali Japan Kyoto Chapter</p>
+      </div>
+      
+      <div class="flex flex-wrap gap-4 text-xs font-bold text-zinc-600">
+        <a href="#concept" class="hover:text-brand-black whitespace-nowrap">CONCEPT</a>
+        <a href="#about" class="hover:text-brand-black whitespace-nowrap">ABOUT KALI</a>
+        <a href="#classes" class="hover:text-brand-black whitespace-nowrap">CLASSES</a>
+        <a href="#beginners" class="hover:text-brand-black whitespace-nowrap">FOR BEGINNERS</a>
+        <a href="#faq" class="hover:text-brand-black whitespace-nowrap">FAQ</a>
+      </div>
+
+      <p class="text-xs text-zinc-400 whitespace-nowrap">
+        &copy; 2026 KYOTO SHIN KALI. All Rights Reserved.
+      </p>
+    </div>
+  </footer>
+
+  <!-- ==================== 11. FIXED FLOATING CTA (画面下部固定ボタン) ==================== -->
+  <div class="fixed bottom-4 left-4 right-4 md:left-auto md:right-8 md:bottom-8 z-40">
+    <a href="#contact" class="flex items-center justify-center gap-3 bg-brand-accent text-white font-bold px-6 py-4 rounded-full shadow-2xl shadow-orange-600/30 border border-white/15 hover:bg-orange-700 transition whitespace-nowrap">
+      <span class="w-2.5 h-2.5 rounded-full bg-white shrink-0"></span>
+      <span class="text-sm whitespace-nowrap">無料見学・体験予約はこちら</span>
+      <i class="fa-solid fa-chevron-right text-xs shrink-0"></i>
+    </a>
+  </div>
+
+  <!-- インタラクション用JavaScript -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // モバイルメニュー開閉
+      const menuBtn = document.getElementById('mobile-menu-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+      const mobileLinks = document.querySelectorAll('.mobile-link');
+
+      if (menuBtn && mobileMenu) {
+        menuBtn.addEventListener('click', () => {
+          mobileMenu.classList.toggle('hidden');
+        });
+
+        mobileLinks.forEach(link => {
+          link.addEventListener('click', () => {
+            mobileMenu.classList.add('hidden');
+          });
+        });
+      }
+
+      // フォーム送信シミュレーション（モーダル表示）
+      const form = document.getElementById('trial-form');
+      const modal = document.getElementById('form-success-modal');
+      const closeModalBtn = document.getElementById('close-modal-btn');
+
+      if (form && modal && closeModalBtn) {
+        form.addEventListener('submit', (e) => {
+          e.preventDefault();
+          modal.classList.remove('hidden');
+          form.reset();
+        });
+
+        closeModalBtn.addEventListener('click', () => {
+          modal.classList.add('hidden');
+        });
+      }
+    });
+  </script>
+</body>
+</html>

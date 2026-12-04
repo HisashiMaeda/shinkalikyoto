@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KYOTO SHIN KALI | 真狩京都 — Filipino Martial Arts</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Plus Jakarta Sans (洗練された幾何学的サンセリフ), Syne (前衛的でモダンなディスプレイフォント), Noto Serif JP (京都の品格を表す明朝体), Space Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@600;900&family=Plus+Jakarta+Sans:wght@800&family=Space+Mono:wght@400;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'jakarta': ['"Plus Jakarta Sans"', 'sans-serif'],
+                        'syne': ['Syne', 'sans-serif'],
+                        'mincho': ['"Noto Serif JP"', 'serif'],
+                        'mono': ['"Space Mono"', 'monospace'],
+                    },
+                    colors: {
+                        'paper': '#F7F7F5',      /* 軽やかで清潔感のあるオフホワイト */
+                        'charcoal': '#1C1D21',   /* 真っ黒ではない、柔らかいチャコールグレー */
+                        'cobalt': '#2563EB',     /* 爽やかで知的なコバルトブルー */
+                        'sage': '#E8ECEA',       /* 抜け感を作る淡いセージグレー */
+                        'hairline': 'rgba(28, 29, 33, 0.1)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #F7F7F5;
+            color: #1C1D21;
+            overflow-x: hidden;
+        }
+
+        /* 真ん中の巨大「KALI」：縦長で窮屈なフォントをやめ、プロポーションの美しい幾何学サンセリフへ刷新 */
+        .hero-kali-text {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-weight: 800;
+            line-height: 0.85;
+            font-size: clamp(6.5rem, 29vw, 34rem);
+            letter-spacing: -0.04em;
+            user-select: none;
+            color: #1C1D21;
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        /* マウスオーバーで爽やかなブルーのアウトラインに抜け、背後のグラデーションが透ける */
+        .kali-char {
+            display: inline-block;
+            position: relative;
+            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), color 0.25s ease, -webkit-text-stroke 0.25s ease;
+        }
+        .kali-char:hover {
+            color: transparent;
+            -webkit-text-stroke: 2px #2563EB;
+            transform: translateY(-4px);
+        }
+
+        /* 軽やかな光のオーブ（重さを消す背景演出） */
+        @keyframes floatLight {
+            0%, 100% { transform: translate(-50%, -50%) scale(1); }
+            50% { transform: translate(-48%, -52%) scale(1.06); }
+        }
+        .light-aura {
+            animation: floatLight 8s infinite ease-in-out;
+        }
+
+        /* スクロール誘導の縦ラインアニメーション */
+        @keyframes scrollLine {
+            0% { transform: scaleY(0); transform-origin: top; }
+            50% { transform: scaleY(1); transform-origin: top; }
+            50.1% { transform: scaleY(1); transform-origin: bottom; }
+            100% { transform: scaleY(0); transform-origin: bottom; }
+        }
+        .animate-scroll-line {
+            animation: scrollLine 2.4s cubic-bezier(0.77, 0, 0.175, 1) infinite;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between relative selection:bg-cobalt selection:text-white">
+
+    <!-- ==========================================
+         BACKGROUND ARTWORK:
+         四角グリッドを廃止し、カリのフットワークを象徴する「三角形（トリアングル）」の幾何学背景へ変更
+         ========================================== -->
+    <div class="fixed inset-0 pointer-events-none z-0 overflow-hidden">
+        <!-- 中央に広がる淡く爽やかなブルー＆セージの光（重厚感を排除） -->
+        <div class="light-aura absolute top-1/2 left-1/2 w-[60vw] h-[60vw] max-w-[760px] max-h-[760px] rounded-full bg-gradient-to-tr from-cobalt/10 via-sky-200/20 to-emerald-100/20 blur-3xl"></div>
+
+        <!-- カリの基本フットワーク（マレ・トリアングル / フィーメール・トリアングル）をイメージした繊細な三角形ライン -->
+        <svg class="absolute inset-0 w-full h-full opacity-90" viewBox="0 0 1000 1000" preserveAspectRatio="none">
+        <!-- カリの基本フットワーク（マレ・トリアングル / フィーメール・トリアングル）をイメージした1重交差の三角形ライン -->
+        <svg class="absolute inset-0 w-full h-full opacity-90" viewBox="0 0 1000 1000" preserveAspectRatio="none">
+            <!-- 大きな上向きトリアングル（マレ・トリアングル） -->
+            <polygon points="500,70 920,860 80,860" fill="none" stroke="#1C1D21" stroke-width="1.2" stroke-opacity="0.28" />
+            <!-- 逆向きのトリアングル（フィーメール・トリアングル） -->
+            <polygon points="500,930 140,180 860,180" fill="none" stroke="#2563EB" stroke-width="1.3" stroke-opacity="0.4" stroke-dasharray="6 8" />
+        </svg>
+    </div>
+
+    <!-- ==========================================
+         HEADER:
+         明るく風通しの良いグラスモーフィズム風ヘッダー
+         ========================================== -->
+    <header class="relative z-20 w-full px-6 sm:px-12 pt-6 pb-4 flex items-center justify-between">
+        <!-- ブランド表記：軽やかなサークルロゴ＋「真狩京都」 -->
+        <a href="#" class="flex items-center gap-3.5 group">
+            <div class="w-9 h-9 rounded-full bg-white shadow-sm border border-charcoal/10 flex items-center justify-center group-hover:border-cobalt group-hover:bg-cobalt transition-all duration-300">
+                <span class="font-mincho font-black text-sm text-charcoal group-hover:text-white transition-colors">狩</span>
+            </div>
+            <div class="flex flex-col">
+                <span class="font-mincho font-black text-base sm:text-lg tracking-[0.15em] leading-none text-charcoal">真狩京都</span>
+                <span class="font-mono text-[10px] tracking-[0.25em] text-charcoal/50 mt-1">KYOTO SHIN KALI</span>
+            </div>
+        </a>
+
+        <!-- ナビゲーション -->
+        <div class="flex items-center gap-8">
+            <nav class="hidden lg:flex items-center gap-7 font-mono text-xs tracking-widest">
+                <a href="#philosophy" class="text-charcoal/70 hover:text-cobalt transition-colors"><span class="text-cobalt font-bold mr-1">01</span>PHILOSOPHY</a>
+                <a href="#curriculum" class="text-charcoal/70 hover:text-cobalt transition-colors"><span class="text-cobalt font-bold mr-1">02</span>CURRICULUM</a>
+                <a href="#dojo" class="text-charcoal/70 hover:text-cobalt transition-colors"><span class="text-cobalt font-bold mr-1">03</span>DOJO &amp; TIME</a>
+            </nav>
+
+            <div class="flex items-center gap-3">
+                <a href="#trial" class="hidden sm:inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-cobalt text-white shadow-sm shadow-cobalt/20 font-mono text-xs font-bold tracking-wider hover:bg-charcoal transition-colors duration-300">
+                    <span>BOOK TRIAL</span>
+                    <span>↗</span>
+                </a>
+                <!-- ドロワーメニュー起動ボタン -->
+                <button id="menu-open" class="w-10 h-10 rounded-full bg-white shadow-sm border border-charcoal/15 flex flex-col items-center justify-center gap-1.5 hover:border-cobalt transition-colors" aria-label="Open Menu">
+                    <span class="w-4 h-[1.5px] bg-charcoal"></span>
+                    <span class="w-4 h-[1.5px] bg-charcoal"></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- フルスクリーン・ドロワーメニュー（明るいオフホワイトベース） -->
+    <div id="drawer-menu" class="fixed inset-0 bg-paper/95 backdrop-blur-lg z-50 hidden flex-col justify-between p-6 sm:p-12">
+        <div class="flex justify-between items-center">
+            <span class="font-mono text-xs tracking-widest text-charcoal/50">NAVIGATION — KYOTO SHIN KALI</span>
+            <button id="menu-close" class="w-10 h-10 rounded-full bg-white border border-charcoal/20 flex items-center justify-center font-mono text-sm text-charcoal hover:bg-charcoal hover:text-white transition-colors">✕</button>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 my-auto max-w-5xl">
+            <div class="flex flex-col space-y-5 font-syne font-extrabold text-3xl sm:text-5xl text-charcoal">
+                <a href="#philosophy" class="drawer-link hover:text-cobalt transition-colors">01. PHILOSOPHY</a>
+                <a href="#curriculum" class="drawer-link hover:text-cobalt transition-colors">02. CURRICULUM</a>
+                <a href="#dojo" class="drawer-link hover:text-cobalt transition-colors">03. SCHEDULE &amp; ACCESS</a>
+                <a href="#trial" class="drawer-link text-cobalt hover:text-charcoal transition-colors">04. JOIN / TRIAL →</a>
+            </div>
+            <div class="flex flex-col justify-end border-l border-charcoal/15 pl-6 space-y-4">
+                <p class="font-mincho text-lg leading-relaxed text-charcoal/90">
+                    武器術から徒手格闘まで一貫した身体操作を学ぶ、京都のフィリピン武術（カリ・エスクリマ）道場。
+                </p>
+                <p class="font-mono text-xs text-charcoal/50">
+                    KYOTO CITY, JAPAN / EVERY SATURDAY &amp; WEDNESDAY
+                </p>
+            </div>
+        </div>
+        <div class="font-mono text-xs text-charcoal/40 flex justify-between">
+            <span>SHIN KALI KYOTO</span>
+            <span>TRADITIONAL FILIPINO MARTIAL ARTS</span>
+        </div>
+    </div>
+
+    <!-- ==========================================
+         MAIN HERO SECTION:
+         真ん中の「KALI」の配置と大きさはそのまま踏襲しつつ、
+         軽やかで抜け感のあるライトデザインに一新
+         ========================================== -->
+    <main class="relative z-10 flex-grow flex flex-col justify-center w-full px-6 sm:px-12 py-4">
+        <div class="w-full max-w-[1600px] mx-auto flex flex-col">
+
+            <!-- 【KALIの上部エリア】爽やかなピルバッジとキャッチ -->
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-2 sm:mb-3">
+                <div class="inline-flex items-center gap-2.5">
+                    <span class="px-3 py-1 rounded-full bg-white shadow-xs border border-charcoal/10 font-mono text-[10px] tracking-widest text-cobalt font-bold">
+                        FILIPINO MARTIAL ARTS
+                    </span>
+                    <span class="font-mincho text-xs sm:text-sm text-charcoal/80 tracking-wider">
+                        古流フィリピン武術・剣術体術
+                    </span>
+                </div>
+                <div class="font-mono text-[11px] tracking-[0.2em] text-charcoal/50 uppercase">
+                    BLADE • STICK • EMPTY HAND
+                </div>
+            </div>
+
+            <!-- 【主役：真ん中の巨大「KALI」】
+                 画面中央の配置と画面幅いっぱいの圧倒的大きさはそのまま維持！ -->
+            <div class="relative w-full flex justify-center items-center my-1">
+                <h1 class="hero-kali-text flex justify-center items-center" aria-label="KALI">
+                    <span class="kali-char">K</span>
+                    <span class="kali-char">A</span>
+                    <span class="kali-char">L</span>
+                    <span class="kali-char">I</span>
+                </h1>
+            </div>
+
+            <!-- 【KALIの下部エリア】白カードのピルタグと軽快な3カラムバー -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center pt-5 sm:pt-6 mt-2 border-t border-hairline">
+                
+                <!-- 左カラム：日本語タグライン -->
+                <div class="lg:col-span-5">
+                    <p class="font-mincho font-semibold text-base sm:text-xl leading-snug text-charcoal">
+                        武器と身体がひとつになる理合を、<br class="hidden sm:inline">ここ京都から。
+                    </p>
+                </div>
+
+                <!-- 中央カラム：稽古の3要素タグ -->
+                <div class="lg:col-span-4 flex flex-wrap gap-2">
+                    <span class="px-3.5 py-1 rounded-full bg-white border border-charcoal/10 shadow-2xs font-mono text-[11px] text-charcoal/80">SINGLE &amp; DOUBLE STICK</span>
+                    <span class="px-3.5 py-1 rounded-full bg-white border border-charcoal/10 shadow-2xs font-mono text-[11px] text-charcoal/80">DAGGER</span>
+                    <span class="px-3.5 py-1 rounded-full bg-white border border-charcoal/10 shadow-2xs font-mono text-[11px] text-charcoal/80">PANANTUKAN</span>
+                </div>
+
+                <!-- 右カラム：アクションボタン -->
+                <div class="lg:col-span-3 flex lg:justify-end">
+                    <a href="#trial" class="group inline-flex items-center gap-3 text-sm font-mincho font-bold tracking-wider text-charcoal hover:text-cobalt transition-colors">
+                        <span class="border-b border-charcoal/30 group-hover:border-cobalt pb-1">体験稽古・見学を申し込む</span>
+                        <span class="w-8 h-8 rounded-full bg-white border border-charcoal/15 shadow-xs group-hover:border-cobalt group-hover:bg-cobalt group-hover:text-white flex items-center justify-center transition-all">
+                            →
+                        </span>
+                    </a>
+                </div>
+
+            </div>
+        </div>
+    </main>
+
+    <!-- ==========================================
+         FOOTER BAR:
+         軽やかなステータスフッター
+         ========================================== -->
+    <footer class="relative z-20 w-full px-6 sm:px-12 py-4 flex items-center justify-between text-[11px] font-mono text-charcoal/50">
+        <div class="flex items-center gap-3">
+            <span class="w-2 h-2 rounded-full bg-emerald-500 animate-ping"></span>
+            <span>KYOTO DOJO — ACCEPTING NEW MEMBERS</span>
+        </div>
+
+        <!-- 中央のスクロール誘導アニメーション -->
+        <div class="hidden sm:flex items-center gap-3">
+            <span class="tracking-widest">SCROLL</span>
+            <div class="w-[1px] h-6 bg-charcoal/15 relative overflow-hidden">
+                <div class="w-full h-full bg-charcoal animate-scroll-line"></div>
+            </div>
+        </div>
+
+        <div>
+            <span>35.0116° N, 135.7681° E</span>
+        </div>
+    </footer>
+
+    <!-- インタラクション制御スクリプト -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const menuOpen = document.getElementById('menu-open');
+            const menuClose = document.getElementById('menu-close');
+            const drawerMenu = document.getElementById('drawer-menu');
+            const drawerLinks = document.querySelectorAll('.drawer-link');
+
+            menuOpen.addEventListener('click', () => {
+                drawerMenu.classList.remove('hidden');
+                drawerMenu.classList.add('flex');
+            });
+
+            const closeDrawer = () => {
+                drawerMenu.classList.add('hidden');
+                drawerMenu.classList.remove('flex');
+            };
+
+            menuClose.addEventListener('click', closeDrawer);
+            drawerLinks.forEach(link => link.addEventListener('click', closeDrawer));
+        });
+    </script>
+</body>
+</html>

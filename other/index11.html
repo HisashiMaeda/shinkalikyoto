@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KYOTO SHIN KALI — 真狩京都 | 昭和特撮・海図作戦指令書スタイル</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Shippori Mincho B1 (極太明朝), Zen Old Mincho, Oswald -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@600;700&family=Shippori+Mincho+B1:wght@700;800&family=Zen+Old+Mincho:wght@600;700;900&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'mincho-heavy': ['"Shippori Mincho B1"', '"Zen Old Mincho"', 'serif'],
+                        'mincho': ['"Zen Old Mincho"', 'serif'],
+                        'oswald': ['"Oswald"', 'sans-serif'],
+                    },
+                    colors: {
+                        'chart-paper': '#EFECE4',  /* 古い海図・新聞紙・作戦指令書の生成り色 */
+                        'sumi-ink': '#161615',     /* 活版印刷の濃い墨黒 */
+                        'crimson-stamp': '#A61C1C',/* 極秘印・警告・深紅のアクセント */
+                        'navy-chart': '#2B3A42',   /* 海図の等深線・軍艦グレーブルー */
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #EFECE4;
+            color: #161615;
+            overflow-x: hidden;
+            /* 古い海図・観測グリッドの極細緯度経度線 */
+            background-image: 
+                linear-gradient(to right, rgba(43, 58, 66, 0.08) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(43, 58, 66, 0.08) 1px, transparent 1px);
+            background-size: 64px 64px;
+        }
+
+        /* 縦書きレイアウト */
+        .vertical-rl {
+            writing-mode: vertical-rl;
+            text-orientation: upright;
+        }
+
+        /* 活版印刷風の二重枠線 */
+        .double-border-box {
+            border: 3px solid #161615;
+            outline: 1px solid #161615;
+            outline-offset: -6px;
+        }
+
+        /* 昭和の「極秘・検閲済」ゴム印風 */
+        .military-stamp {
+            border: 2px solid #A61C1C;
+            color: #A61C1C;
+            transform: rotate(-4deg);
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between p-4 sm:p-8 lg:p-10 selection:bg-crimson-stamp selection:text-white">
+
+    <!-- ==========================================
+         TOP HEADER:
+         戦後特撮・作戦司令部（KYOTO SHIN KALI）ヘッダー
+         ========================================== -->
+    <header class="max-w-7xl w-full mx-auto border-t-4 border-b-2 border-sumi-ink py-3 flex flex-wrap items-center justify-between gap-4 relative z-20">
+        
+        <!-- 左：識別番号・本部表記 -->
+        <div class="flex items-center gap-4">
+            <div class="bg-sumi-ink text-chart-paper font-mincho-heavy text-xs sm:text-sm px-3 py-1 tracking-[0.25em]">
+                京都支部
+            </div>
+            <div>
+                <a href="#" class="font-mincho-heavy text-xl sm:text-2xl font-extrabold tracking-[0.15em] text-sumi-ink leading-none block">
+                    真狩京都 <span class="font-oswald text-sm sm:text-base tracking-widest text-navy-chart ml-1">// KYOTO SHIN KALI</span>
+                </a>
+            </div>
+        </div>
+
+        <!-- 中央：作戦ステータス（PC表示） -->
+        <div class="hidden xl:flex items-center gap-3 font-mincho text-xs font-bold tracking-[0.2em] text-navy-chart">
+            <span>伝統比島武術「カリ」実戦稽古</span>
+            <span class="text-crimson-stamp">■</span>
+            <span>京都市内道場</span>
+        </div>
+
+        <!-- 右：ナビゲーション＆入隊（体験）導線 -->
+        <nav class="flex items-center gap-5 font-mincho text-xs sm:text-sm font-bold tracking-widest">
+            <a href="#doctrine" class="hidden md:inline hover:text-crimson-stamp transition-colors">武術要綱</a>
+            <a href="#arsenal" class="hidden md:inline hover:text-crimson-stamp transition-colors">三種兵装</a>
+            <a href="#join" class="bg-crimson-stamp text-chart-paper px-5 py-2 hover:bg-sumi-ink transition-colors font-mincho-heavy tracking-[0.2em]">
+                体験志願
+            </a>
+        </nav>
+    </header>
+
+    <!-- ==========================================
+         MAIN CONTENT:
+         『ゴジラ-1.0』ポスター風の極太明朝体・重厚構成
+         ========================================== -->
+    <main class="max-w-7xl w-full mx-auto my-6 sm:my-10 flex-grow grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+        
+        <!-- 左カラム（7カラム）：極太明朝体メインビジュアル＆キャッチコピー -->
+        <section class="lg:col-span-7 flex flex-col justify-between double-border-box bg-chart-paper/90 p-6 sm:p-10 relative">
+            
+            <!-- 右上のゴム印風スタンプ -->
+            <div class="military-stamp font-mincho-heavy text-xs sm:text-sm px-3 py-1 tracking-[0.25em] self-end mb-4">
+                実戦護身・継承
+            </div>
+
+            <!-- 圧倒的迫力の極太明朝体タイトル（ゴジラ-1.0のタイトルロゴ風） -->
+            <div class="my-auto">
+                <p class="font-mincho text-xs sm:text-sm font-bold tracking-[0.3em] text-crimson-stamp mb-3">
+                    FILIPINO MARTIAL ARTS — ESKRIMA / ARNIS
+                </p>
+
+                <h1 class="font-mincho-heavy text-5xl sm:text-7xl xl:text-[5.2rem] font-extrabold leading-[1.08] tracking-[0.06em] text-sumi-ink mb-6">
+                    生き残る、<br>
+                    <span class="text-crimson-stamp">理</span>を<span class="underline decoration-4 decoration-sumi-ink underline-offset-8">鍛えよ</span>。
+                </h1>
+
+                <!-- 英語サブタイトル（重厚なOSWALD体） -->
+                <div class="font-oswald text-2xl sm:text-3xl font-bold tracking-[0.18em] text-navy-chart border-y border-sumi-ink/30 py-2 mb-6">
+                    KYOTO SHIN KALI <span class="text-crimson-stamp ml-2">- 0.0 TO MASTERY</span>
+                </div>
+
+                <!-- リード文 -->
+                <p class="font-mincho text-sm sm:text-base font-bold text-sumi-ink/90 leading-loose">
+                    絶望的な状況下でも己の身を守り抜くために生まれたフィリピン伝統武術「カリ」。<br class="hidden sm:inline">
+                    短棒・短剣・素手のすべてを同一の身体操作で貫く実戦の体系を、古都・京都にて継承する。
+                </p>
+            </div>
+
+            <!-- 下部アクションボタン -->
+            <div class="mt-8 pt-6 border-t-2 border-sumi-ink flex flex-wrap items-center justify-between gap-4">
+                <a href="#join" class="bg-sumi-ink text-chart-paper font-mincho-heavy text-sm sm:text-base px-8 py-4 tracking-[0.25em] hover:bg-crimson-stamp transition-colors flex items-center gap-4">
+                    <span>体験稽古へ志願する</span>
+                    <span>▶</span>
+                </a>
+                <span class="font-mincho text-xs font-bold text-navy-chart tracking-widest">
+                    初心者歓迎 // 毎週稽古開催中
+                </span>
+            </div>
+
+        </section>
+
+        <!-- 右カラム（5カラム）：海図・作戦観測図（1重トライアングル）＆三種兵装 -->
+        <section class="lg:col-span-5 flex flex-col justify-between border-2 border-sumi-ink bg-white/60 p-6 sm:p-8">
+            
+            <!-- 上部見出し -->
+            <div class="flex items-center justify-between border-b-2 border-sumi-ink pb-2 mb-5">
+                <span class="font-mincho-heavy text-sm tracking-[0.2em]">作戦図譜 // 三角歩法</span>
+                <span class="font-oswald text-xs font-bold tracking-widest text-crimson-stamp">FIG. 01 - TRIANGLE</span>
+            </div>
+
+            <!-- 海図・レーダー観測図風の1重トライアングル -->
+            <div class="relative w-full h-56 border border-sumi-ink bg-chart-paper mb-6 flex items-center justify-center overflow-hidden">
+                <!-- 縦書きの脇書（映画ポスター風） -->
+                <div class="vertical-rl font-mincho text-[11px] font-bold tracking-[0.3em] text-sumi-ink/60 absolute left-3 top-3 bottom-3">
+                    攻防一体の三角軌道
+                </div>
+
+                <svg class="w-60 h-48" viewBox="0 0 240 190" fill="none">
+                    <!-- 海図の観測円・方位線 -->
+                    <circle cx="120" cy="98" r="76" stroke="#2B3A42" stroke-width="1" stroke-dasharray="3 3" stroke-opacity="0.5" />
+                    <line x1="20" y1="98" x2="220" y2="98" stroke="#2B3A42" stroke-width="0.75" stroke-opacity="0.4" />
+                    <line x1="120" y1="12" x2="120" y2="184" stroke="#2B3A42" stroke-width="0.75" stroke-opacity="0.4" />
+
+                    <!-- 1重のメイン三角形（力強い墨黒ライン） -->
+                    <polygon points="120,22 200,158 40,158" stroke="#161615" stroke-width="3" fill="none" />
+
+                    <!-- 3つの重要拠点（深紅のターゲットマーカー） -->
+                    <circle cx="120" cy="22" r="5" fill="#A61C1C" />
+                    <circle cx="200" cy="158" r="5" fill="#161615" />
+                    <circle cx="40" cy="158" r="5" fill="#161615" />
+
+                    <!-- 中央の極太明朝体 -->
+                    <text x="120" y="114" text-anchor="middle" font-family="'Shippori Mincho B1', serif" font-size="30" font-weight="800" letter-spacing="4" fill="#161615">KALI</text>
+                </svg>
+
+                <div class="vertical-rl font-mincho text-[11px] font-bold tracking-[0.3em] text-crimson-stamp absolute right-3 top-3 bottom-3">
+                    真狩京都武術会
+                </div>
+            </div>
+
+            <!-- 3つの稽古領域（軍事作戦要綱リスト風） -->
+            <div class="space-y-3 font-mincho">
+                <div class="border-l-4 border-sumi-ink bg-chart-paper px-4 py-2.5 flex items-center justify-between">
+                    <div>
+                        <span class="font-oswald text-xs text-crimson-stamp tracking-widest block">PHASE 01 // STICK</span>
+                        <span class="font-mincho-heavy text-sm sm:text-base">短棒術（バストン・シングル＆ダブル）</span>
+                    </div>
+                    <span class="font-mincho text-xs font-bold text-navy-chart">基本</span>
+                </div>
+
+                <div class="border-l-4 border-crimson-stamp bg-chart-paper px-4 py-2.5 flex items-center justify-between">
+                    <div>
+                        <span class="font-oswald text-xs text-crimson-stamp tracking-widest block">PHASE 02 // BLADE</span>
+                        <span class="font-mincho-heavy text-sm sm:text-base">短剣術（ダガー・対刃物護身）</span>
+                    </div>
+                    <span class="font-mincho text-xs font-bold text-crimson-stamp">応用</span>
+                </div>
+
+                <div class="border-l-4 border-navy-chart bg-chart-paper px-4 py-2.5 flex items-center justify-between">
+                    <div>
+                        <span class="font-oswald text-xs text-crimson-stamp tracking-widest block">PHASE 03 // EMPTY HAND</span>
+                        <span class="font-mincho-heavy text-sm sm:text-base">徒手空拳（カダナン・関節＆打撃）</span>
+                    </div>
+                    <span class="font-mincho text-xs font-bold text-navy-chart">極意</span>
+                </div>
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- ==========================================
+         BOTTOM FOOTER:
+         昭和映画ポスターの下部クレジット風フッター
+         ========================================== -->
+    <footer class="max-w-7xl w-full mx-auto border-t-2 border-sumi-ink pt-3 flex flex-col sm:flex-row items-center justify-between gap-2 font-mincho text-xs font-bold tracking-[0.2em] text-sumi-ink/80">
+        <div>
+            製作・指導：真狩京都武術会（KYOTO SHIN KALI）
+        </div>
+        <div class="font-oswald text-xs tracking-[0.25em] text-crimson-stamp">
+            KYOTO, JAPAN // TRADITIONAL FILIPINO MARTIAL ARTS
+        </div>
+    </footer>
+
+</body>
+</html>

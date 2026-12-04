@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KYOTO SHIN KALI — 真狩京都 | Kinetic Martial Arts</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Syne, Space Grotesk, Noto Sans JP -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Space+Grotesk:wght@500;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'syne': ['"Syne"', 'sans-serif'],
+                        'space': ['"Space Grotesk"', 'sans-serif'],
+                        'sans-jp': ['"Noto Sans JP"', 'sans-serif'],
+                    },
+                    colors: {
+                        'canvas': '#F8F9FA',      /* クリーンで軽快なライトグレーホワイト */
+                        'cobalt': '#1D4ED8',      /* 澄んだコバルトブルー（ソリッドカラー） */
+                        'coral': '#EA580C',       /* エネルギッシュなバーントオレンジ */
+                        'carbon': '#111827',      /* シャープなダークグレー */
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #F8F9FA;
+            color: #111827;
+            overflow-x: hidden;
+        }
+
+        /* スティックの軌跡をイメージした斜めストライプ装飾 */
+        .diagonal-slash {
+            clip-path: polygon(12% 0, 100% 0, 88% 100%, 0% 100%);
+        }
+
+        /* ホバー時に文字がスライドするキネティック演出 */
+        .kinetic-btn {
+            position: relative;
+            overflow: hidden;
+        }
+        .kinetic-btn span {
+            display: inline-block;
+            transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .kinetic-btn:hover span {
+            transform: translateX(4px);
+        }
+
+        /* 回転する円形バッジ */
+        @keyframes slowSpin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        .spin-badge {
+            animation: slowSpin 18s linear infinite;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between selection:bg-cobalt selection:text-white">
+
+    <!-- ==========================================
+         HEADER:
+         スポーティ＆コンテンポラリーなピル型フローティングナビ
+         ========================================== -->
+    <header class="w-full pt-5 px-4 sm:px-8 z-30">
+        <div class="max-w-7xl mx-auto bg-white border border-gray-200 rounded-full px-5 sm:px-8 py-3 flex items-center justify-between shadow-sm">
+            
+            <!-- ブランドロゴ -->
+            <a href="#" class="flex items-center gap-3">
+                <div class="w-8 h-8 rounded-full bg-cobalt text-white flex items-center justify-center font-syne font-extrabold text-sm">
+                    K
+                </div>
+                <span class="font-space font-bold text-sm sm:text-base tracking-tight text-carbon">KYOTO SHIN KALI</span>
+                <span class="hidden md:inline-block text-xs font-sans-jp font-bold text-gray-400 border-l border-gray-200 pl-3">真狩京都</span>
+            </a>
+
+            <!-- ナビゲーション -->
+            <nav class="hidden md:flex items-center gap-7 font-space text-xs font-bold uppercase tracking-wider text-gray-600">
+                <a href="#flow" class="hover:text-cobalt transition-colors">Flow & Rhythm</a>
+                <a href="#disciplines" class="hover:text-cobalt transition-colors">Disciplines</a>
+                <a href="#dojo" class="hover:text-cobalt transition-colors">Kyoto Dojo</a>
+            </nav>
+
+            <!-- CTA -->
+            <a href="#join" class="kinetic-btn bg-carbon text-white font-sans-jp font-bold text-xs px-5 py-2.5 rounded-full hover:bg-cobalt transition-colors">
+                <span>体験予約 →</span>
+            </a>
+        </div>
+    </header>
+
+    <!-- ==========================================
+         MAIN HERO:
+         スピード感とリズムを表現したキネティック・レイアウト
+         ========================================== -->
+    <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-8 py-8 sm:py-12 flex flex-col justify-center">
+        
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+            
+            <!-- 左メインブロック（7カラム）：ダイナミックなタイポグラフィと斜めのリズム -->
+            <div class="lg:col-span-7 bg-white border border-gray-200 rounded-3xl p-7 sm:p-12 flex flex-col justify-between relative overflow-hidden">
+                
+                <!-- 背景の巨大な透かし数字（リズムの象徴） -->
+                <div class="absolute -right-6 -bottom-10 font-syne font-extrabold text-[14rem] leading-none text-gray-100 select-none pointer-events-none">
+                    12
+                </div>
+
+                <div class="relative z-10">
+                    <!-- ステータスバッジ -->
+                    <div class="inline-flex items-center gap-2 bg-blue-50 text-cobalt font-space font-bold text-xs px-3.5 py-1.5 rounded-full mb-6">
+                        <span class="w-2 h-2 rounded-full bg-cobalt"></span>
+                        <span>MODERN FILIPINO MARTIAL ARTS</span>
+                    </div>
+
+                    <!-- リズミカルな大見出し -->
+                    <h1 class="font-syne font-extrabold text-4xl sm:text-6xl xl:text-[4.25rem] leading-[0.95] tracking-tight text-carbon mb-6">
+                        STRIKE.<br>
+                        FLOW.<br>
+                        <span class="text-cobalt">ADAPT.</span>
+                    </h1>
+
+                    <p class="font-sans-jp text-sm sm:text-base text-gray-600 leading-relaxed max-w-md mb-8">
+                        止まらない連続技（フロー）と俊敏なフットワーク。真狩京都は、伝統的なフィリピン武術カリを現代の身体感覚で解き放つ京都のトレーニングコミュニティです。
+                    </p>
+                </div>
+
+                <!-- 下部アクション＆回転スタンプ -->
+                <div class="relative z-10 flex flex-wrap items-center justify-between gap-4 pt-4 border-t border-gray-100">
+                    <div class="flex items-center gap-3">
+                        <a href="#join" class="bg-cobalt text-white font-sans-jp font-bold text-sm px-7 py-4 rounded-2xl hover:bg-carbon transition-colors">
+                            初回体験に参加する
+                        </a>
+                        <a href="#disciplines" class="bg-gray-100 text-carbon font-space font-bold text-sm px-6 py-4 rounded-2xl hover:bg-gray-200 transition-colors">
+                            カリキュラム
+                        </a>
+                    </div>
+
+                    <!-- 回転する円形テキスト -->
+                    <div class="hidden sm:flex items-center justify-center w-16 h-16 relative">
+                        <svg class="spin-badge w-full h-full text-carbon" viewBox="0 0 100 100">
+                            <defs>
+                                <path id="circlePath" d="M 50, 50 m -36, 0 a 36,36 0 1,1 72,0 a 36,36 0 1,1 -72,0" />
+                            </defs>
+                            <text font-size="10.5" font-weight="700" font-family="Space Grotesk" letter-spacing="2.2" fill="currentColor">
+                                <textPath href="#circlePath">KYOTO SHIN KALI • DOJO •</textPath>
+                            </text>
+                        </svg>
+                        <span class="absolute w-2 h-2 rounded-full bg-coral"></span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 右カラム（5カラム）：ソリッドなコバルトブルーカード＋トライアングルステップ -->
+            <div class="lg:col-span-5 flex flex-col gap-6">
+                
+                <!-- 上部：ソリッドなコバルトブルーのビジュアルカード -->
+                <div class="bg-cobalt text-white rounded-3xl p-7 sm:p-9 flex-grow flex flex-col justify-between relative overflow-hidden">
+                    <div class="flex justify-between items-start">
+                        <span class="font-space font-bold text-xs tracking-widest uppercase bg-white/15 px-3 py-1 rounded-full">
+                            TRIANGLE FOOTWORK
+                        </span>
+                        <span class="font-sans-jp font-bold text-sm">真狩京都</span>
+                    </div>
+
+                    <!-- スティックの交差と1重三角形のキネティックグラフィック -->
+                    <div class="my-6 flex items-center justify-center">
+                        <svg class="w-full max-w-[260px] h-40" viewBox="0 0 260 160">
+                            <!-- 1重の三角形 -->
+                            <polygon points="130,15 225,140 35,140" fill="none" stroke="rgba(255,255,255,0.35)" stroke-width="2" />
+                            <!-- 交差する2本のラタンスティック -->
+                            <line x1="45" y1="20" x2="215" y2="145" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" />
+                            <line x1="215" y1="20" x2="45" y2="145" stroke="#EA580C" stroke-width="6" stroke-linecap="round" />
+                            <circle cx="130" cy="82" r="6" fill="#FFFFFF" />
+                        </svg>
+                    </div>
+
+                    <div>
+                        <div class="font-syne font-bold text-2xl sm:text-3xl leading-tight mb-1">
+                            WEAPON TO EMPTY HAND
+                        </div>
+                        <p class="font-sans-jp text-xs text-blue-100">
+                            スティック・短剣の操作原理をそのまま素手の護身術へと応用する合理的システム。
+                        </p>
+                    </div>
+                </div>
+
+                <!-- 下部：3つのスピード指標カード -->
+                <div class="grid grid-cols-3 gap-3">
+                    <div class="bg-white border border-gray-200 rounded-2xl p-4 text-center hover:border-cobalt transition-colors">
+                        <div class="font-syne font-extrabold text-xl sm:text-2xl text-cobalt">70<span class="text-xs">cm</span></div>
+                        <div class="font-sans-jp font-bold text-[11px] text-gray-500 mt-1">ラタンスティック</div>
+                    </div>
+                    <div class="bg-white border border-gray-200 rounded-2xl p-4 text-center hover:border-cobalt transition-colors">
+                        <div class="font-syne font-extrabold text-xl sm:text-2xl text-coral">12</div>
+                        <div class="font-sans-jp font-bold text-[11px] text-gray-500 mt-1">基本打撃アングル</div>
+                    </div>
+                    <div class="bg-white border border-gray-200 rounded-2xl p-4 text-center hover:border-cobalt transition-colors">
+                        <div class="font-syne font-extrabold text-xl sm:text-2xl text-carbon">ALL</div>
+                        <div class="font-sans-jp font-bold text-[11px] text-gray-500 mt-1">初心者・経験者歓迎</div>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+    </main>
+
+    <!-- ==========================================
+         FOOTER:
+         コンパクトで軽快なステータスフッター
+         ========================================== -->
+    <footer class="w-full py-5 px-4 sm:px-8">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3 text-xs font-space font-bold text-gray-400">
+            <div class="flex items-center gap-2">
+                <span class="w-2 h-2 rounded-full bg-green-500"></span>
+                <span>NEXT TRAINING: KYOTO CITY DOJO — OPEN FOR TRIAL</span>
+            </div>
+            <div>© KYOTO SHIN KALI / 真狩京都</div>
+        </div>
+    </footer>
+
+</body>
+</html>

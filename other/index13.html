@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KYOTO SHIN KALI — MOVE SHARP, LIVE FREE.</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Plus Jakarta Sans, Rubik Bubbles / Titan One, Noto Sans JP -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Plus+Jakarta+Sans:wght@600;700;800&family=Titan+One&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'jakarta': ['"Plus Jakarta Sans"', 'sans-serif'],
+                        'pop': ['"Titan One"', 'cursive'],
+                        'sans-jp': ['"Noto Sans JP"', 'sans-serif'],
+                    },
+                    colors: {
+                        'brand-blue': '#009FE8',
+                        'brand-dark': '#1B3B48',
+                        'text-gray': '#555555',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #FFFFFF;
+            color: #222222;
+            overflow-x: hidden;
+        }
+
+        /* 円形テキスト用のスムーズな回転アニメーション */
+        @keyframes spinSlow {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        .animate-spin-slow {
+            animation: spinSlow 18s linear infinite;
+        }
+
+        /* 予約円形バッジのホバーエフェクト */
+        .reserve-badge {
+            transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.25s ease;
+        }
+        .reserve-badge:hover {
+            transform: scale(1.06);
+            background-color: #009FE8;
+        }
+    </style>
+</head>
+<body class="min-h-screen bg-white relative selection:bg-brand-blue selection:text-white">
+
+    <!-- メインコンテナ -->
+    <div class="max-w-[1380px] mx-auto px-6 sm:px-12 pt-8 sm:pt-12 pb-0 relative min-h-screen flex flex-col justify-between">
+
+        <!-- ==========================================
+             TOP SECTION: 左上のミニマルメニュー & 右上のポップなロゴマーク
+             ========================================== -->
+        <header class="flex items-start justify-between relative z-20">
+            
+            <!-- 左上：2列構成の小さなナビゲーションメニュー -->
+            <div>
+                <div class="font-jakarta text-[10px] font-bold tracking-[0.15em] text-gray-400 uppercase mb-3">
+                    MENU
+                </div>
+                <nav class="grid grid-cols-2 gap-x-8 gap-y-2.5 font-jakarta text-xs font-bold tracking-[0.08em] text-gray-600 uppercase">
+                    <a href="#about" class="hover:text-brand-blue transition-colors flex items-center gap-1.5">
+                        <span class="text-brand-blue text-[10px]">›</span> ABOUT
+                    </a>
+                    <a href="#training" class="hover:text-brand-blue transition-colors flex items-center gap-1.5">
+                        <span class="text-brand-blue text-[10px]">›</span> TRAINING
+                    </a>
+                    <a href="#schedule" class="hover:text-brand-blue transition-colors flex items-center gap-1.5">
+                        <span class="text-brand-blue text-[10px]">›</span> SCHEDULE
+                    </a>
+                    <a href="#access" class="hover:text-brand-blue transition-colors flex items-center gap-1.5">
+                        <span class="text-brand-blue text-[10px]">›</span> ACCESS
+                    </a>
+                </nav>
+            </div>
+
+            <!-- 右上：ポップで立体感のあるブランドロゴグラフィック（KYOTO SHIN KALI） -->
+            <a href="#" class="group block select-none" aria-label="KYOTO SHIN KALI">
+                <svg class="w-44 sm:w-64 md:w-72 h-auto transition-transform duration-300 group-hover:-rotate-2" viewBox="0 0 320 155" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <!-- 全体の傾きグループ -->
+                    <g transform="rotate(-7 160 75)">
+                        <!-- 上段：SHIN -->
+                        <text x="155" y="58" text-anchor="middle" font-family="'Titan One', cursive" font-size="52" fill="#009FE8" letter-spacing="1">SHIN</text>
+                        <!-- 下段：KALI -->
+                        <text x="155" y="106" text-anchor="middle" font-family="'Titan One', cursive" font-size="56" fill="#009FE8" letter-spacing="1">KALI</text>
+                        
+                        <!-- カリのスティック（バストン）をポップにアレンジしたスウッシュ＆アクセント -->
+                        <path d="M42 118 C110 132, 215 128, 272 104" stroke="#009FE8" stroke-width="9" stroke-linecap="round"/>
+                        <!-- スティックのグリップ風アクセント（右側） -->
+                        <circle cx="275" cy="94" r="9" fill="#009FE8"/>
+                        <circle cx="268" cy="81" r="6" fill="#009FE8"/>
+                        <!-- 左側の躍動アクセント -->
+                        <path d="M36 74 C31 82, 31 94, 37 101" stroke="#009FE8" stroke-width="7" stroke-linecap="round"/>
+                        <!-- KYOTO 小ラベル -->
+                        <rect x="65" y="6" width="64" height="16" rx="8" fill="#009FE8"/>
+                        <text x="97" y="17" text-anchor="middle" font-family="'Plus Jakarta Sans', sans-serif" font-size="9" font-weight="800" fill="#FFFFFF" letter-spacing="1.5">KYOTO</text>
+                    </g>
+                </svg>
+            </a>
+
+        </header>
+
+        <!-- ==========================================
+             HERO SECTION: 巨大タイポグラフィ & 右側のミニマル紹介文 & 右下の写真・円形バッジ
+             ========================================== -->
+        <main class="relative mt-8 sm:mt-4 flex-grow flex flex-col justify-end">
+            
+            <!-- 中段エリア：特大ブルータイポグラフィと右側の小テキスト -->
+            <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 items-start">
+                
+                <!-- 左側：4行に積み上がる特大のスカイブルー文字 -->
+                <div class="lg:col-span-8 select-none pointer-events-none">
+                    <h1 class="font-jakarta font-extrabold text-brand-blue text-[4.2rem] sm:text-[6.8rem] md:text-[8.2rem] xl:text-[9.5rem] leading-[0.94] tracking-[-0.03em] uppercase">
+                        MOVE<br>
+                        SHARP,<br>
+                        LIVE<br>
+                        FREE.
+                    </h1>
+                </div>
+
+                <!-- 右側（1行目〜2行目の横あたり）：控えめなブランド説明文 -->
+                <div class="lg:col-span-4 mt-6 lg:mt-10 lg:pl-4 max-w-xs">
+                    <div class="font-jakarta text-[11px] font-extrabold tracking-[0.12em] text-gray-800 uppercase mb-2">
+                        KYOTO SHIN KALI
+                    </div>
+                    <p class="font-jakarta text-xs leading-relaxed text-gray-500 mb-2">
+                        Integrate traditional Filipino martial arts into your daily life. A refreshing and practical training dojo based in Kyoto.
+                    </p>
+                    <p class="font-sans-jp text-[11px] leading-relaxed text-gray-500">
+                        京都を拠点とする伝統的フィリピン武術カリ道場。スティックと素手の理を軽やかに学ぶ。
+                    </p>
+                </div>
+
+            </div>
+
+            <!-- 右下エリア：角丸の道場イメージ写真 ＋ 飛び出す円形「予約する」バッジ -->
+            <div class="relative lg:absolute lg:right-0 lg:bottom-0 mt-8 lg:mt-0 w-full sm:w-[440px] md:w-[500px] ml-auto z-20">
+                
+                <!-- 右上に重なる円形の「無料体験実施中 / 予約する」バッジ -->
+                <a href="#trial" class="reserve-badge absolute -top-12 right-4 sm:-top-14 sm:right-6 w-28 h-28 sm:w-32 sm:h-32 rounded-full bg-brand-dark text-white flex flex-col items-center justify-center shadow-lg z-30 group">
+                    <!-- 円周に沿った「無料体験実施中」アーチ文字 -->
+                    <svg class="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 120 120">
+                        <defs>
+                            <path id="badgeArc" d="M 22,60 A 38,38 0 1,1 98,60" />
+                        </defs>
+                        <text font-family="'Noto Sans JP', sans-serif" font-size="8.5" font-weight="700" fill="#FFFFFF" letter-spacing="2.5">
+                            <textPath href="#badgeArc" startOffset="50%" text-anchor="middle">
+                                無料体験実施中
+                            </textPath>
+                        </text>
+                    </svg>
+
+                    <!-- 中央の「予約する / RESERVATION」 -->
+                    <span class="font-sans-jp text-xs sm:text-sm font-bold tracking-wider mt-2">予約する</span>
+                    <span class="font-jakarta text-[8px] font-bold tracking-[0.18em] text-white/75 uppercase mt-0.5">RESERVATION</span>
+                    <span class="text-[10px] mt-1 transition-transform duration-300 group-hover:translate-x-1">›</span>
+                </a>
+
+                <!-- 角丸のスタジオ・稽古風景カード（下端まで） -->
+                <div class="w-full h-44 sm:h-52 rounded-t-2xl overflow-hidden bg-gray-100 shadow-sm relative border border-gray-100">
+                    <!-- スタジオ・カリ稽古イメージ（明るい道場空間のSVGイラスト＆写真フォールバック） -->
+                    <img 
+                        src="https://images.unsplash.com/photo-1540497077202-7c8a3999166f?auto=format&fit=crop&w=900&q=80" 
+                        alt="KYOTO SHIN KALI Training Studio" 
+                        class="w-full h-full object-cover object-center brightness-105"
+                        onerror="this.style.display='none'; document.getElementById('studio-fallback').style.display='flex';"
+                    >
+                    <!-- 画像読み込み失敗時の明るいスタジオ風フォールバック -->
+                    <div id="studio-fallback" style="display:none;" class="w-full h-full bg-[#EAE8E3] flex-col items-center justify-center p-6 text-center">
+                        <svg class="w-12 h-12 text-brand-blue mb-2" viewBox="0 0 48 48" fill="none">
+                            <line x1="10" y1="38" x2="38" y2="10" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/>
+                            <line x1="10" y1="10" x2="38" y2="38" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/>
+                        </svg>
+                        <span class="font-jakarta text-xs font-bold tracking-widest text-gray-500 uppercase">KYOTO SHIN KALI STUDIO</span>
+                    </div>
+                </div>
+
+            </div>
+
+        </main>
+
+    </div>
+
+</body>
+</html>

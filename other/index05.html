@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KYOTO SHIN KALI — 真狩京都 | 現代に息づくフィリピン武術</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Syne, Space Grotesk, Noto Sans JP, Shippori Mincho -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Shippori+Mincho:wght@600;700&family=Space+Grotesk:wght@500;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'syne': ['"Syne"', 'sans-serif'],
+                        'grotesk': ['"Space Grotesk"', 'sans-serif'],
+                        'mincho': ['"Shippori Mincho"', 'serif'],
+                        'sans-jp': ['"Noto Sans JP"', 'sans-serif'],
+                    },
+                    colors: {
+                        'alabaster': '#F5F4F0',   /* 明るい石膏・白壁のベース */
+                        'charcoal': '#1C1C1A',    /* 落ち着いたチャコール */
+                        'sage': '#4A6B5D',        /* 京都の竹林や苔を思わせる深いセージグリーン */
+                        'terracotta': '#C85A32',  /* 温かみのあるテラコッタオレンジ */
+                        'sand': '#E5E2D9',        /* 砂壁のような淡いボーダー色 */
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #F5F4F0;
+            color: #1C1C1A;
+            overflow-x: hidden;
+        }
+
+        /* スタイリッシュな回転バッジアニメーション */
+        @keyframes spinSlow {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        .animate-spin-slow {
+            animation: spinSlow 24s linear infinite;
+        }
+
+        /* 左端の極大縦書きタイポグラフィ */
+        .vertical-brand-rail {
+            writing-mode: vertical-rl;
+            text-orientation: mixed;
+        }
+
+        /* インタラクティブなタブ切り替えアニメーション */
+        .discipline-card {
+            transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .discipline-card.active {
+            background-color: #1C1C1A;
+            color: #F5F4F0;
+            border-color: #1C1C1A;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between selection:bg-sage selection:text-white">
+
+    <!-- ==========================================
+         TOP NAVIGATION BAR:
+         シンプルで機能的なモダンスタジオ風ヘッダー
+         ========================================== -->
+    <header class="w-full border-b border-sand bg-alabaster/95 sticky top-0 z-30">
+        <div class="max-w-[1440px] mx-auto px-6 sm:px-10 h-16 sm:h-20 flex items-center justify-between">
+            <!-- ブランドロゴ -->
+            <a href="#" class="flex items-center gap-3 group">
+                <div class="w-8 h-8 rounded-full bg-sage text-white flex items-center justify-center font-syne font-extrabold text-sm transition-transform duration-300 group-hover:rotate-12">
+                    K
+                </div>
+                <div class="flex items-baseline gap-2.5">
+                    <span class="font-syne font-extrabold text-base sm:text-lg tracking-tight">KYOTO SHIN KALI</span>
+                    <span class="hidden sm:inline font-mincho text-xs text-charcoal/60">/ 真狩京都</span>
+                </div>
+            </a>
+
+            <!-- ナビゲーションリンク -->
+            <nav class="hidden md:flex items-center gap-8 font-grotesk text-xs font-bold tracking-widest uppercase text-charcoal/70">
+                <a href="#philosophy" class="hover:text-sage transition-colors">Philosophy</a>
+                <a href="#curriculum" class="hover:text-sage transition-colors">Curriculum</a>
+                <a href="#schedule" class="hover:text-sage transition-colors">Schedule</a>
+                <a href="#access" class="hover:text-sage transition-colors">Kyoto Dojo</a>
+            </nav>
+
+            <!-- アクションボタン -->
+            <div class="flex items-center gap-3">
+                <a href="#trial" class="px-5 py-2.5 rounded-full bg-terracotta text-white font-sans-jp text-xs font-bold tracking-wider hover:bg-charcoal transition-colors duration-300">
+                    体験稽古を予約
+                </a>
+                <button id="menu-btn" class="md:hidden w-10 h-10 rounded-full border border-charcoal/20 flex items-center justify-center" aria-label="メニュー">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8h16M4 16h16"/></svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- モバイルメニュー -->
+    <div id="mobile-nav" class="fixed inset-0 bg-alabaster z-50 hidden flex-col justify-between p-8">
+        <div class="flex justify-between items-center border-b border-sand pb-4">
+            <span class="font-syne font-extrabold text-lg">KYOTO SHIN KALI</span>
+            <button id="close-nav" class="w-10 h-10 rounded-full border border-charcoal/20 flex items-center justify-center text-sm font-bold">✕</button>
+        </div>
+        <div class="flex flex-col gap-6 font-syne text-3xl font-extrabold my-auto">
+            <a href="#philosophy" class="mobile-link hover:text-sage">01. PHILOSOPHY</a>
+            <a href="#curriculum" class="mobile-link hover:text-sage">02. CURRICULUM</a>
+            <a href="#schedule" class="mobile-link hover:text-sage">03. SCHEDULE</a>
+            <a href="#trial" class="mobile-link text-terracotta">04. BOOK TRIAL</a>
+        </div>
+        <div class="font-sans-jp text-xs text-charcoal/60 border-t border-sand pt-4">
+            真狩京都 — 古都に根ざすフィリピン伝統武術スタジオ
+        </div>
+    </div>
+
+    <!-- ==========================================
+         MAIN HERO:
+         中央配置を完全に捨てた「左サイドレール＋非対称2カラム」構成
+         ========================================== -->
+    <main class="flex-grow max-w-[1440px] w-full mx-auto px-6 sm:px-10 py-8 sm:py-12">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-stretch">
+
+            <!-- 【左エリア（7カラム）】エッジの効いたエディトリアル・タイポグラフィ -->
+            <div class="lg:col-span-7 flex flex-col justify-between bg-white rounded-3xl p-7 sm:p-12 border border-sand relative overflow-hidden">
+                
+                <!-- 上部メタ情報 -->
+                <div class="flex flex-wrap items-center justify-between gap-4 mb-10">
+                    <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-alabaster border border-sand font-grotesk text-xs font-bold tracking-wider uppercase text-sage">
+                        <span class="w-2 h-2 rounded-full bg-sage"></span>
+                        Filipino Martial Arts Studio
+                    </span>
+                    <span class="font-mincho text-xs tracking-widest text-charcoal/60">
+                        京都・伝統と現代の身体操作
+                    </span>
+                </div>
+
+                <!-- メイン見出し（左寄せ・サイズ差をつけたリズムある文字組） -->
+                <div class="my-auto space-y-6">
+                    <h1 class="font-syne font-extrabold text-5xl sm:text-7xl xl:text-[5.2rem] leading-[0.95] tracking-tight text-charcoal">
+                        FLOW LIKE<br>
+                        <span class="text-sage">WATER,</span><br>
+                        STRIKE WITH<br>
+                        PRECISION.
+                    </h1>
+
+                    <p class="font-sans-jp text-sm sm:text-base leading-relaxed text-charcoal/75 max-w-xl pt-2">
+                        武器から始まり素手へと繋がるフィリピン古来の実戦武術「カリ（Kali）」。真狩京都では、力任せではない合理的な身体の使い方と、日常を豊かにする洗練された護身の理を学べます。
+                    </p>
+                </div>
+
+                <!-- アクション＆ステータス -->
+                <div class="pt-10 mt-8 border-t border-sand flex flex-wrap items-center justify-between gap-6">
+                    <div class="flex flex-wrap items-center gap-3">
+                        <a href="#trial" class="px-7 py-3.5 rounded-full bg-charcoal text-white font-sans-jp text-xs sm:text-sm font-bold tracking-wider hover:bg-sage transition-colors duration-300">
+                            初心者向け体験クラスへ →
+                        </a>
+                        <a href="#curriculum" class="px-6 py-3.5 rounded-full border border-charcoal/20 font-grotesk text-xs font-bold uppercase tracking-wider hover:border-charcoal transition-colors">
+                            カリキュラムを見る
+                        </a>
+                    </div>
+
+                    <div class="font-grotesk text-xs text-charcoal/60">
+                        <span class="block font-bold text-charcoal">KYOTO, JAPAN</span>
+                        <span>WED 19:30 / SAT 10:00</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 【右エリア（5カラム）】インタラクティブな武術体系ビジュアル＆カード -->
+            <div class="lg:col-span-5 flex flex-col gap-6">
+                
+                <!-- 上部：幾何学アートワーク＆回転エンブレムカード -->
+                <div class="bg-sage text-white rounded-3xl p-8 sm:p-10 flex flex-col justify-between min-h-[280px] sm:min-h-[320px] relative overflow-hidden">
+                    <!-- 背景のクリーンな幾何学ライン（カリの打撃角度と三角法） -->
+                    <svg class="absolute inset-0 w-full h-full pointer-events-none opacity-25" viewBox="0 0 400 400">
+                        <circle cx="200" cy="200" r="150" fill="none" stroke="#FFFFFF" stroke-width="1.5" />
+                        <polygon points="200,50 330,275 70,275" fill="none" stroke="#FFFFFF" stroke-width="1.5" />
+                        <line x1="80" y1="80" x2="320" y2="320" stroke="#FFFFFF" stroke-width="1.5" stroke-dasharray="6 6" />
+                        <line x1="320" y1="80" x2="80" y2="320" stroke="#FFFFFF" stroke-width="1.5" stroke-dasharray="6 6" />
+                    </svg>
+
+                    <div class="relative z-10 flex justify-between items-start">
+                        <div>
+                            <span class="font-grotesk text-xs font-bold tracking-widest uppercase text-white/70 block mb-1">THE CORE SYSTEM</span>
+                            <h2 class="font-syne font-extrabold text-3xl sm:text-4xl tracking-tight">KALI / ESKRIMA</h2>
+                        </div>
+
+                        <!-- 回転する円形テキストスタンプ -->
+                        <div class="w-16 h-16 sm:w-20 sm:h-20 relative flex items-center justify-center shrink-0">
+                            <svg class="w-full h-full animate-spin-slow" viewBox="0 0 100 100">
+                                <defs>
+                                    <path id="circlePath" d="M 50, 50 m -37, 0 a 37,37 0 1,1 74,0 a 37,37 0 1,1 -74,0" />
+                                </defs>
+                                <text fill="#FFFFFF" font-size="9.5" font-weight="bold" letter-spacing="2.4">
+                                    <textPath href="#circlePath">KYOTO SHIN KALI • DOJO •</textPath>
+                                </text>
+                            </svg>
+                            <span class="absolute font-mincho font-bold text-xs">真狩</span>
+                        </div>
+                    </div>
+
+                    <div class="relative z-10 mt-auto pt-8">
+                        <p class="font-mincho text-sm sm:text-base leading-relaxed text-white/90">
+                            「武器を扱う身体操作は、そのまま素手の動きへと昇華される」— 段階的かつ論理的なカリキュラムで、運動経験がない方でも無理なく習得できます。
+                        </p>
+                    </div>
+                </div>
+
+                <!-- 下部：クリックで切り替わる3つの稽古領域カード -->
+                <div id="curriculum" class="bg-white rounded-3xl p-6 sm:p-8 border border-sand flex-grow flex flex-col justify-between">
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="font-grotesk text-xs font-bold uppercase tracking-widest text-charcoal/50">03 DISCIPLINES</span>
+                        <span class="font-sans-jp text-[11px] text-terracotta font-bold">クリックして詳細を表示</span>
+                    </div>
+
+                    <!-- タブボタン -->
+                    <div class="grid grid-cols-3 gap-2 mb-5">
+                        <button class="discipline-card active py-2.5 px-3 rounded-xl border border-sand font-grotesk text-xs font-bold uppercase tracking-wider text-center" data-target="stick">
+                            01. Stick
+                        </button>
+                        <button class="discipline-card py-2.5 px-3 rounded-xl border border-sand font-grotesk text-xs font-bold uppercase tracking-wider text-center bg-alabaster text-charcoal" data-target="blade">
+                            02. Blade
+                        </button>
+                        <button class="discipline-card py-2.5 px-3 rounded-xl border border-sand font-grotesk text-xs font-bold uppercase tracking-wider text-center bg-alabaster text-charcoal" data-target="empty">
+                            03. Empty Hand
+                        </button>
+                    </div>
+
+                    <!-- 切り替えコンテンツエリア -->
+                    <div id="discipline-content" class="bg-alabaster rounded-2xl p-5 border border-sand/60">
+                        <div class="flex items-center justify-between mb-2">
+                            <h3 id="disc-title" class="font-sans-jp font-bold text-base text-charcoal">シングル＆ダブルスティック（杖術）</h3>
+                            <span id="disc-tag" class="font-grotesk text-[11px] font-bold text-sage uppercase">BASTON / OLISI</span>
+                        </div>
+                        <p id="disc-desc" class="font-sans-jp text-xs sm:text-sm leading-relaxed text-charcoal/75">
+                            ラタン（籐）製のスティックを用い、12の打撃角度と受け流し（パリー）、左右の手を連動させるコーディネーション能力を養います。
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </main>
+
+    <!-- ==========================================
+         FOOTER:
+         クリーンな情報フッター
+         ========================================== -->
+    <footer class="w-full border-t border-sand bg-white mt-8">
+        <div class="max-w-[1440px] mx-auto px-6 sm:px-10 py-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-charcoal/60">
+            <div class="flex items-center gap-3 font-sans-jp">
+                <span class="inline-block w-2 h-2 rounded-full bg-terracotta"></span>
+                <span>見学・体験随時受付中（道具はすべて無料レンタルいたします）</span>
+            </div>
+            <div class="font-grotesk tracking-wider">
+                © KYOTO SHIN KALI STUDIO
+            </div>
+        </div>
+    </footer>
+
+    <!-- インタラクション制御 -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // モバイルメニュー制御
+            const menuBtn = document.getElementById('menu-btn');
+            const closeNav = document.getElementById('close-nav');
+            const mobileNav = document.getElementById('mobile-nav');
+            const mobileLinks = document.querySelectorAll('.mobile-link');
+
+            menuBtn.addEventListener('click', () => {
+                mobileNav.classList.remove('hidden');
+                mobileNav.classList.add('flex');
+            });
+
+            const hideNav = () => {
+                mobileNav.classList.add('hidden');
+                mobileNav.classList.remove('flex');
+            };
+
+            closeNav.addEventListener('click', hideNav);
+            mobileLinks.forEach(link => link.addEventListener('click', hideNav));
+
+            // 3つの武術領域タブ切り替えデータ
+            const disciplines = {
+                stick: {
+                    title: 'シングル＆ダブルスティック（杖術）',
+                    tag: 'BASTON / OLISI',
+                    desc: 'ラタン（籐）製のスティックを用い、12の打撃角度と受け流し（パリー）、左右の手を連動させるコーディネーション能力を養います。'
+                },
+                blade: {
+                    title: 'エッジドウェポン＆ディスアーム（短剣術）',
+                    tag: 'DAGA / ESPADA Y DAGA',
+                    desc: 'トレーニングナイフを使用し、間合い（レンジ）の見極めと緻密な軌道制御、そして武器を無力化する合理的な体捌きを学びます。'
+                },
+                empty: {
+                    title: 'パナンチュカン＆カダモガン（素手・護身術）',
+                    tag: 'EMPTY HAND / PANANTUKAN',
+                    desc: 'スティックやナイフで培った身体の連動性をそのまま素手の攻防へ応用。体格差に左右されない実践的な護身技術を身につけます。'
+                }
+            };
+
+            const cards = document.querySelectorAll('.discipline-card');
+            const titleEl = document.getElementById('disc-title');
+            const tagEl = document.getElementById('disc-tag');
+            const descEl = document.getElementById('disc-desc');
+
+            cards.forEach(card => {
+                card.addEventListener('click', () => {
+                    // アクティブクラスの更新
+                    cards.forEach(c => {
+                        c.classList.remove('active');
+                        c.classList.add('bg-alabaster', 'text-charcoal');
+                    });
+                    card.classList.add('active');
+                    card.classList.remove('bg-alabaster', 'text-charcoal');
+
+                    // コンテンツの差し替え
+                    const key = card.getAttribute('data-target');
+                    const data = disciplines[key];
+                    titleEl.textContent = data.title;
+                    tagEl.textContent = data.tag;
+                    descEl.textContent = data.desc;
+                });
+            });
+        });
+    </script>
+</body>
+</html>

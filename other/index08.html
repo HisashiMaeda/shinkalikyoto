@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KYOTO SHIN KALI — 真狩京都 | Comic Action & Slum Punk Style</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Anton, Dela Gothic One, JetBrains Mono, Noto Sans JP -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Dela+Gothic+One&family=JetBrains+Mono:wght@700;800&family=Noto+Sans+JP:wght@700;900&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'impact': ['"Anton"', 'sans-serif'],
+                        'manga': ['"Dela Gothic One"', 'cursive'],
+                        'mono': ['"JetBrains Mono"', 'monospace'],
+                        'sans-jp': ['"Noto Sans JP"', 'sans-serif'],
+                    },
+                    colors: {
+                        'paper': '#F4F3EF',       /* 漫画原稿・コンクリート壁の明るいオフホワイト */
+                        'concrete': '#E2E0D8',    /* スラム路地の乾いたコンクリートグレー */
+                        'ink': '#121212',         /* 濃密なGペンの墨黒インク */
+                        'crimson': '#D61F1F',     /* 鮮烈なスカーレット・レッド（非蛍光・血と殺気の赤） */
+                        'rust': '#B45309',        /* 錆びた鉄・薬莢のブロンズ */
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #F4F3EF;
+            color: #121212;
+            overflow-x: hidden;
+            /* 漫画のスクリーントーン（アミ点）背景 */
+            background-image: radial-gradient(#121212 1px, transparent 1px);
+            background-size: 14px 14px;
+        }
+
+        /* 漫画のコマ割り（斜めスラントカット） */
+        .manga-panel-left {
+            clip-path: polygon(0 0, 100% 0, 92% 100%, 0% 100%);
+        }
+        .manga-panel-right {
+            clip-path: polygon(8% 0, 100% 0, 100% 100%, 0% 100%);
+        }
+        @media (max-width: 1023px) {
+            .manga-panel-left, .manga-panel-right {
+                clip-path: none;
+            }
+        }
+
+        /* 斬撃・スピードラインの斜線パターン */
+        .speed-lines {
+            background-image: repeating-linear-gradient(
+                -25deg,
+                transparent,
+                transparent 6px,
+                rgba(18, 18, 18, 0.08) 6px,
+                rgba(18, 18, 18, 0.08) 8px
+            );
+        }
+
+        /* 漫画風のハード枠線＆ベタ影 */
+        .comic-box {
+            border: 3px solid #121212;
+            box-shadow: 6px 6px 0px #121212;
+        }
+        .comic-box-red {
+            border: 3px solid #121212;
+            box-shadow: 6px 6px 0px #D61F1F;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between p-3 sm:p-6 selection:bg-crimson selection:text-white">
+
+    <!-- ==========================================
+         TOP HEADER:
+         漫画の扉絵タイトル＆チャプター表記風ヘッダー
+         ========================================== -->
+    <header class="max-w-7xl w-full mx-auto bg-paper comic-box px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-4 relative z-20">
+        
+        <!-- 左：タイトルロゴ＆チャプターバッジ -->
+        <div class="flex items-center gap-3 sm:gap-4">
+            <span class="bg-ink text-paper font-mono font-extrabold text-xs px-2.5 py-1 tracking-tighter transform -skew-x-12">
+                CH.01 // KYOTO
+            </span>
+            <a href="#" class="font-impact text-2xl sm:text-3xl tracking-wider text-ink leading-none">
+                KYOTO SHIN KALI
+            </a>
+            <span class="hidden sm:inline-block font-manga text-sm text-crimson tracking-widest">
+                【真狩京都】
+            </span>
+        </div>
+
+        <!-- 右：ナビゲーション＆アクションボタン -->
+        <nav class="flex items-center gap-4 sm:gap-6 font-sans-jp font-black text-xs sm:text-sm">
+            <a href="#style" class="hidden md:inline hover:text-crimson transition-colors">01. 戦闘技法</a>
+            <a href="#weapons" class="hidden md:inline hover:text-crimson transition-colors">02. 武器・素手</a>
+            <a href="#join" class="bg-crimson text-white border-2 border-ink px-4 py-1.5 font-black tracking-wider hover:bg-ink transition-colors transform -skew-x-6">
+                体験稽古へ突入 ►
+            </a>
+        </nav>
+    </header>
+
+    <!-- ==========================================
+         MAIN MANGA SPREAD:
+         見開き漫画のコマ割り＆スラム・アクション構図
+         ========================================== -->
+    <main class="max-w-7xl w-full mx-auto my-4 sm:my-6 flex-grow grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-0 items-stretch relative">
+        
+        <!-- 1コマ目（左7カラム）：圧倒的スピード＆打撃のメインコマ -->
+        <section class="lg:col-span-7 bg-paper comic-box manga-panel-left p-6 sm:p-10 lg:pr-16 flex flex-col justify-between relative overflow-hidden speed-lines">
+            
+            <!-- 背景の巨大オノマトペ（擬音）風グラフィック -->
+            <div class="pointer-events-none select-none absolute -right-4 top-6 font-manga text-[6rem] sm:text-[9rem] text-ink/[0.06] leading-none transform rotate-6">
+                ガッ!!
+            </div>
+
+            <div>
+                <!-- 煽り文句（アオリ）風の黒ベタタグ -->
+                <div class="inline-block bg-ink text-paper font-sans-jp font-black text-xs sm:text-sm px-3 py-1 mb-5 transform -skew-x-12">
+                    古都の裏路地に響く、実戦フィリピン武術《カリ》——!!
+                </div>
+
+                <!-- メイン見出し：漫画のタイトルロゴのような迫力 -->
+                <h1 class="font-impact text-5xl sm:text-7xl xl:text-[5.5rem] leading-[0.92] tracking-tight text-ink uppercase mb-5">
+                    DEADLY<br>
+                    <span class="text-crimson">FLOW</span> &amp;<br>
+                    IMPACT.
+                </h1>
+
+                <!-- 吹き出し風のリード文 -->
+                <div class="bg-white border-2 border-ink p-4 sm:p-5 max-w-md relative shadow-[4px_4px_0px_#121212]">
+                    <p class="font-sans-jp font-bold text-xs sm:text-sm text-ink leading-relaxed">
+                        「武器を持てば凶器、手放せば鉄拳。」<br>
+                        棍・刃物・素手——すべてを同一の身体操作で繋ぎ、あらゆる死角から敵を制圧する実戦戦闘術を京都で叩き込む。
+                    </p>
+                </div>
+            </div>
+
+            <!-- 下部：アクションCTAボタン -->
+            <div class="mt-8 pt-4 flex flex-wrap items-center gap-4 relative z-10">
+                <a href="#join" class="bg-ink text-paper border-2 border-ink font-sans-jp font-black text-sm sm:text-base px-7 py-4 hover:bg-crimson hover:border-ink transition-colors shadow-[5px_5px_0px_#D61F1F]">
+                    初回体験セッションに申し込む →
+                </a>
+                <div class="font-mono font-extrabold text-xs text-ink/70 leading-tight">
+                    <div>NO EXPERIENCE NEEDED.</div>
+                    <div class="text-crimson">初心者・未経験者 歓迎</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2コマ目（右5カラム）：標的ロックオン（1重トライアングル）＆3つの武器ステータス -->
+        <section class="lg:col-span-5 lg:-ml-6 flex flex-col justify-between gap-4">
+            
+            <!-- 上段コマ：スラム壁のグラフィティ＆1重トライアングル照準 -->
+            <div class="bg-concrete comic-box-red manga-panel-right p-6 sm:p-8 lg:pl-14 flex-grow flex flex-col justify-between relative overflow-hidden">
+                <div class="flex justify-between items-center font-mono font-extrabold text-xs text-ink">
+                    <span class="bg-paper border border-ink px-2 py-0.5">TARGET // TRIANGLE</span>
+                    <span class="text-crimson">LOCK-ON</span>
+                </div>
+
+                <!-- 漫画の照準・斬撃エフェクト風の1重トライアングル -->
+                <div class="my-3 flex items-center justify-center relative">
+                    <svg class="w-full max-w-[250px] h-44" viewBox="0 0 260 180">
+                        <!-- 鋭い斬撃ライン（斜線） -->
+                        <line x1="20" y1="165" x2="240" y2="15" stroke="#D61F1F" stroke-width="3" />
+                        <line x1="35" y1="172" x2="248" y2="26" stroke="#121212" stroke-width="1.5" stroke-dasharray="6 4" />
+                        
+                        <!-- 1重のメイン三角形（極太Gペンライン） -->
+                        <polygon points="130,20 225,155 35,155" fill="#F4F3EF" fill-opacity="0.7" stroke="#121212" stroke-width="4" />
+                        
+                        <!-- 中央のターゲット文字 -->
+                        <text x="130" y="118" text-anchor="middle" font-family="'Anton', sans-serif" font-size="34" fill="#121212" letter-spacing="2">KALI</text>
+                    </svg>
+                </div>
+
+                <div class="font-sans-jp font-black text-xs text-right text-ink">
+                    死角を奪う三角歩法《トライアングル・フットワーク》
+                </div>
+            </div>
+
+            <!-- 下段コマ：3つの戦闘スタイル（漫画のステータス枠風） -->
+            <div class="bg-paper comic-box p-4 sm:p-5 lg:ml-4 flex flex-col gap-2.5">
+                <div class="flex items-center justify-between border-b-2 border-ink pb-2">
+                    <span class="font-impact text-lg tracking-wide text-ink">01 / RATTAN STICK</span>
+                    <span class="bg-ink text-paper font-sans-jp font-black text-[11px] px-2 py-0.5">高速連撃・棍術</span>
+                </div>
+                <div class="flex items-center justify-between border-b-2 border-ink pb-2">
+                    <span class="font-impact text-lg tracking-wide text-crimson">02 / BLADE &amp; DAGGER</span>
+                    <span class="bg-crimson text-white font-sans-jp font-black text-[11px] px-2 py-0.5">対刃物・短剣術</span>
+                </div>
+                <div class="flex items-center justify-between">
+                    <span class="font-impact text-lg tracking-wide text-ink">03 / EMPTY HAND</span>
+                    <span class="bg-concrete border border-ink text-ink font-sans-jp font-black text-[11px] px-2 py-0.5">素手打撃・関節技</span>
+                </div>
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- ==========================================
+         BOTTOM FOOTER:
+         次回予告・開催スケジュールバー
+         ========================================== -->
+    <footer class="max-w-7xl w-full mx-auto bg-ink text-paper border-3 border-ink px-4 sm:px-6 py-3 flex flex-col sm:flex-row items-center justify-between gap-2 font-sans-jp font-bold text-xs">
+        <div class="flex items-center gap-3">
+            <span class="bg-crimson text-white font-mono font-extrabold px-2 py-0.5 text-[11px]">NEXT STAGE</span>
+            <span>京都市内道場にて毎週稽古開催中 — 見学・体験随時受付</span>
+        </div>
+        <div class="font-mono text-paper/80 text-[11px]">
+            KYOTO SHIN KALI // 真狩京都
+        </div>
+    </footer>
+
+</body>
+</html>

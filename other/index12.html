@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KYOTO SHIN KALI — THE TRIANGLE PRINCIPLE</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Syne, Space Grotesk, Noto Sans JP -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Space+Grotesk:wght@400;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'syne': ['"Syne"', 'sans-serif'],
+                        'space': ['"Space Grotesk"', 'sans-serif'],
+                        'sans-jp': ['"Noto Sans JP"', 'sans-serif'],
+                    },
+                    colors: {
+                        'canvas': '#F6F6F4',
+                        'ink': '#111111',
+                        'tri-red': '#E63946',
+                        'tri-blue': '#1D3557',
+                        'tri-slate': '#A8DADC',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #F6F6F4;
+            color: #111111;
+            overflow-x: hidden;
+        }
+
+        /* 三角形にクリップされたボタン・カード */
+        .clip-tri-right {
+            clip-path: polygon(0 0, 92% 0, 100% 50%, 92% 100%, 0 100%);
+        }
+
+        .clip-tri-up {
+            clip-path: polygon(50% 0%, 0% 100%, 100% 100%);
+        }
+
+        /* 回転・ホバーアニメーション */
+        .tri-node {
+            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.25s ease;
+        }
+        .tri-node:hover {
+            transform: translateY(-6px);
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between p-4 sm:p-8 lg:p-12 selection:bg-tri-red selection:text-white">
+
+    <!-- ==========================================
+         HEADER: 3つの頂点で構成するミニマルナビ
+         ========================================== -->
+    <header class="max-w-7xl w-full mx-auto flex items-center justify-between border-b border-ink/15 pb-4 relative z-20">
+        <!-- 頂点1：ブランドロゴ（三角アイコン付き） -->
+        <a href="#" class="flex items-center gap-3 group">
+            <svg class="w-7 h-7 transition-transform duration-500 group-hover:rotate-180" viewBox="0 0 32 32" fill="none">
+                <polygon points="16,3 29,27 3,27" stroke="#111111" stroke-width="2.5" fill="#E63946" fill-opacity="0.15"/>
+                <circle cx="16" cy="19" r="2.5" fill="#E63946"/>
+            </svg>
+            <div>
+                <span class="font-syne font-extrabold text-lg sm:text-xl tracking-tight block leading-none">KYOTO SHIN KALI</span>
+                <span class="font-sans-jp text-[10px] font-bold tracking-[0.25em] text-ink/60">真狩京都 // TRIANGLE SYSTEM</span>
+            </div>
+        </a>
+
+        <!-- 頂点2：3要素ナビゲーション -->
+        <nav class="hidden md:flex items-center gap-8 font-space text-xs font-bold tracking-[0.2em] uppercase">
+            <a href="#axis-01" class="hover:text-tri-red transition-colors flex items-center gap-1.5">
+                <span class="text-tri-red">▲</span> 01. FOOTWORK
+            </a>
+            <a href="#axis-02" class="hover:text-tri-red transition-colors flex items-center gap-1.5">
+                <span class="text-tri-blue">▼</span> 02. ANGLES
+            </a>
+            <a href="#axis-03" class="hover:text-tri-red transition-colors flex items-center gap-1.5">
+                <span class="text-ink">▲</span> 03. WEAPONS
+            </a>
+        </nav>
+
+        <!-- 頂点3：アクション -->
+        <a href="#trial" class="bg-ink text-white font-space text-xs font-bold tracking-[0.2em] uppercase px-6 py-3 clip-tri-right hover:bg-tri-red transition-colors">
+            JOIN TRIAL
+        </a>
+    </header>
+
+    <!-- ==========================================
+         MAIN: 巨大な「TRIANGLE（三角形）」そのものを骨格にした空間設計
+         ========================================== -->
+    <main class="max-w-7xl w-full mx-auto my-8 sm:my-12 flex-grow flex flex-col justify-center relative">
+        
+        <!-- 大きなピラミッド（三角形）構図のコンテナ -->
+        <div class="relative flex flex-col items-center">
+
+            <!-- 【頂点：APEX】メインタイトルと巨大なインタラクティブ・トライアングル -->
+            <div class="w-full grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                
+                <!-- 左側：タイポグラフィ -->
+                <div class="lg:col-span-6 text-center lg:text-left z-10">
+                    <div class="inline-flex items-center gap-2 font-space text-xs font-bold tracking-[0.25em] uppercase text-tri-red mb-4">
+                        <span>△</span>
+                        <span>FILIPINO MARTIAL ARTS IN KYOTO</span>
+                    </div>
+
+                    <h1 class="font-syne font-extrabold text-5xl sm:text-7xl xl:text-[5.5rem] leading-[0.95] tracking-tight text-ink mb-6">
+                        MOVE IN<br>
+                        <span class="text-tri-red">TRIANGLES.</span>
+                    </h1>
+
+                    <p class="font-sans-jp text-sm sm:text-base font-medium text-ink/80 leading-relaxed max-w-lg mx-auto lg:mx-0 mb-8">
+                        すべての攻防、歩法、武器操作は「三角形」の理（ことわり）から生まれる。<br>
+                        相手の死角へ踏み込み、最短の角度で制するフィリピン伝統武術「カリ」。
+                    </p>
+
+                    <div class="flex flex-wrap items-center justify-center lg:justify-start gap-4">
+                        <a href="#trial" class="bg-tri-red text-white font-space text-xs sm:text-sm font-bold tracking-[0.2em] uppercase px-8 py-4 hover:bg-ink transition-colors">
+                            START TRAINING ▸
+                        </a>
+                        <button onclick="toggleTriangleMode()" id="mode-btn" class="border-2 border-ink text-ink font-space text-xs sm:text-sm font-bold tracking-[0.15em] uppercase px-6 py-3.5 hover:bg-ink hover:text-white transition-colors">
+                            SWITCH: MALE / FEMALE △
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 右側：巨大な幾何学トライアングル・ビジュアライザー -->
+                <div class="lg:col-span-6 flex items-center justify-center relative py-4">
+                    <svg id="kali-triangle-svg" class="w-full max-w-[440px] h-auto drop-shadow-sm" viewBox="0 0 400 360" fill="none">
+                        <!-- 外周のガイド円 -->
+                        <circle cx="200" cy="195" r="155" stroke="#111111" stroke-width="1" stroke-dasharray="4 6" stroke-opacity="0.25"/>
+                        
+                        <!-- 基準軸 -->
+                        <line x1="200" y1="20" x2="200" y2="350" stroke="#111111" stroke-width="1" stroke-opacity="0.15"/>
+                        <line x1="30" y1="195" x2="370" y2="195" stroke="#111111" stroke-width="1" stroke-opacity="0.15"/>
+
+                        <!-- メインの三角形（JSでマレ・上向き / フィーメール・下向きに切り替え可能） -->
+                        <polygon id="main-triangle" points="200,35 355,305 45,305" stroke="#111111" stroke-width="4" fill="#E63946" fill-opacity="0.06" class="transition-all duration-500"/>
+                        
+                        <!-- 内側の補助三角形（逆位相） -->
+                        <polygon id="sub-triangle" points="200,305 315,105 85,105" stroke="#1D3557" stroke-width="1.5" stroke-dasharray="6 4" fill="none" class="transition-all duration-500"/>
+
+                        <!-- 3つの頂点ノード -->
+                        <g id="node-1" class="transition-all duration-500">
+                            <circle cx="200" cy="35" r="8" fill="#E63946"/>
+                            <text x="200" y="18" text-anchor="middle" font-family="'Space Grotesk', sans-serif" font-size="11" font-weight="700" letter-spacing="2" fill="#E63946">APEX / 頂点</text>
+                        </g>
+                        <g id="node-2" class="transition-all duration-500">
+                            <circle cx="355" cy="305" r="7" fill="#111111"/>
+                            <text x="355" y="328" text-anchor="middle" font-family="'Space Grotesk', sans-serif" font-size="11" font-weight="700" letter-spacing="1.5" fill="#111111">RIGHT BASE</text>
+                        </g>
+                        <g id="node-3" class="transition-all duration-500">
+                            <circle cx="45" cy="305" r="7" fill="#111111"/>
+                            <text x="45" y="328" text-anchor="middle" font-family="'Space Grotesk', sans-serif" font-size="11" font-weight="700" letter-spacing="1.5" fill="#111111">LEFT BASE</text>
+                        </g>
+
+                        <!-- 中央のKALIタイポグラフィ -->
+                        <text x="200" y="206" text-anchor="middle" font-family="'Syne', sans-serif" font-size="44" font-weight="800" letter-spacing="6" fill="#111111">KALI</text>
+                        <text id="tri-label" x="200" y="226" text-anchor="middle" font-family="'Space Grotesk', sans-serif" font-size="10" font-weight="700" letter-spacing="3" fill="#1D3557">MALE TRIANGLE (上向き三角)</text>
+                    </svg>
+                </div>
+
+            </div>
+
+            <!-- 【底辺：BASE】三角形の3つの頂点を象徴する3カラムカード -->
+            <div class="w-full grid grid-cols-1 md:grid-cols-3 gap-6 mt-12 pt-8 border-t-2 border-ink">
+                
+                <!-- 頂点 01 -->
+                <div class="tri-node bg-white border border-ink/15 p-6 relative">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="font-space text-xs font-bold tracking-[0.2em] text-tri-red">VERTEX 01 // STICK</span>
+                        <span class="text-tri-red text-lg">▲</span>
+                    </div>
+                    <h2 class="font-syne font-bold text-xl mb-2">SINGLE & DOUBLE STICK</h2>
+                    <p class="font-sans-jp text-xs text-ink/75 leading-relaxed">
+                        ラタン（籐）スティックを用い、三角の軌道を描く連続打撃（シナワリ）と身体の連動性を養う基本領域。
+                    </p>
+                </div>
+
+                <!-- 頂点 02 -->
+                <div class="tri-node bg-white border border-ink/15 p-6 relative">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="font-space text-xs font-bold tracking-[0.2em] text-tri-blue">VERTEX 02 // BLADE</span>
+                        <span class="text-tri-blue text-lg">▼</span>
+                    </div>
+                    <h2 class="font-syne font-bold text-xl mb-2">DAGGER & DISARMING</h2>
+                    <p class="font-sans-jp text-xs text-ink/75 leading-relaxed">
+                        攻撃線を斜めに外すフットワーク（トライアングル・ステップ）により、刃物の脅威を無力化する実戦技術。
+                    </p>
+                </div>
+
+                <!-- 頂点 03 -->
+                <div class="tri-node bg-white border border-ink/15 p-6 relative">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="font-space text-xs font-bold tracking-[0.2em] text-ink">VERTEX 03 // EMPTY HAND</span>
+                        <span class="text-ink text-lg">▲</span>
+                    </div>
+                    <h2 class="font-syne font-bold text-xl mb-2">PANANTUKAN & KADAJADAN</h2>
+                    <p class="font-sans-jp text-xs text-ink/75 leading-relaxed">
+                        武器術と同じ角度・同じ身体操作をそのまま素手の打撃・関節技・崩しへと昇華させるカリの真髄。
+                    </p>
+                </div>
+
+            </div>
+
+        </div>
+
+    </main>
+
+    <!-- ==========================================
+         FOOTER: シンプルな3点構成フッター
+         ========================================== -->
+    <footer class="max-w-7xl w-full mx-auto pt-4 border-t border-ink/15 flex flex-col sm:flex-row items-center justify-between gap-2 font-space text-xs font-bold tracking-[0.15em] text-ink/60">
+        <div>KYOTO SHIN KALI — 真狩京都</div>
+        <div class="text-tri-red">▲ FOOTWORK • ANGLES • FLOW ▲</div>
+        <div>KYOTO, JAPAN</div>
+    </footer>
+
+    <!-- インタラクション：マレ・トライアングル（上向き）とフィーメール・トライアングル（下向き）の切り替え -->
+    <script>
+        let isMaleTriangle = true;
+
+        function toggleTriangleMode() {
+            isMaleTriangle = !isMaleTriangle;
+            const mainTri = document.getElementById('main-triangle');
+            const subTri = document.getElementById('sub-triangle');
+            const label = document.getElementById('tri-label');
+            const node1 = document.getElementById('node-1');
+            const node2 = document.getElementById('node-2');
+            const node3 = document.getElementById('node-3');
+
+            if (isMaleTriangle) {
+                // 上向き三角形（Male Triangle：前進・突破）
+                mainTri.setAttribute('points', '200,35 355,305 45,305');
+                mainTri.setAttribute('fill', '#E63946');
+                subTri.setAttribute('points', '200,305 315,105 85,105');
+                label.textContent = 'MALE TRIANGLE (上向き三角 / 突破)';
+                
+                node1.innerHTML = '<circle cx="200" cy="35" r="8" fill="#E63946"/><text x="200" y="18" text-anchor="middle" font-family="\'Space Grotesk\', sans-serif" font-size="11" font-weight="700" letter-spacing="2" fill="#E63946">APEX / 頂点</text>';
+                node2.innerHTML = '<circle cx="355" cy="305" r="7" fill="#111111"/><text x="355" y="328" text-anchor="middle" font-family="\'Space Grotesk\', sans-serif" font-size="11" font-weight="700" letter-spacing="1.5" fill="#111111">RIGHT BASE</text>';
+                node3.innerHTML = '<circle cx="45" cy="305" r="7" fill="#111111"/><text x="45" y="328" text-anchor="middle" font-family="\'Space Grotesk\', sans-serif" font-size="11" font-weight="700" letter-spacing="1.5" fill="#111111">LEFT BASE</text>';
+            } else {
+                // 下向き三角形（Female Triangle：受け流し・開扉）
+                mainTri.setAttribute('points', '45,55 355,55 200,325');
+                mainTri.setAttribute('fill', '#1D3557');
+                subTri.setAttribute('points', '200,55 315,255 85,255');
+                label.textContent = 'FEMALE TRIANGLE (逆三角形 / 受け流し)';
+
+                node1.innerHTML = '<circle cx="200" cy="325" r="8" fill="#1D3557"/><text x="200" y="346" text-anchor="middle" font-family="\'Space Grotesk\', sans-serif" font-size="11" font-weight="700" letter-spacing="2" fill="#1D3557">PIVOT / 軸点</text>';
+                node2.innerHTML = '<circle cx="355" cy="55" r="7" fill="#111111"/><text x="355" y="38" text-anchor="middle" font-family="\'Space Grotesk\', sans-serif" font-size="11" font-weight="700" letter-spacing="1.5" fill="#111111">OPEN RIGHT</text>';
+                node3.innerHTML = '<circle cx="45" cy="55" r="7" fill="#111111"/><text x="45" y="38" text-anchor="middle" font-family="\'Space Grotesk\', sans-serif" font-size="11" font-weight="700" letter-spacing="1.5" fill="#111111">OPEN LEFT</text>';
+            }
+        }
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KYOTO SHIN KALI | 真狩京都 - Traditional Filipino Martial Arts</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Oswald (力強いサンセリフ), Noto Sans JP (モダンな日本語ゴシック), Space Mono (テクニカルなアクセント) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@500;700;900&family=Oswald:wght@600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'oswald': ['Oswald', 'sans-serif'],
+                        'noto': ['"Noto Sans JP"', 'sans-serif'],
+                        'mono': ['"Space Mono"', 'monospace'],
+                    },
+                    colors: {
+                        'kali-black': '#111111',
+                        'kali-white': '#F6F6F4',
+                        'kali-accent': '#C82323', /* フィリピン国旗や武道の気迫を象徴する深紅を極小アクセントに */
+                        'kali-gray': '#E2E2DF',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* カスタムスタイルと微細なテクスチャ・アニメーション */
+        body {
+            background-color: #F6F6F4;
+            color: #111111;
+            overflow-x: hidden;
+        }
+
+        /* 和紙や道場の空気感を思わせるごく微細なノイズオーバーレイ */
+        .noise-bg {
+            background-image: radial-gradient(#111111 0.5px, transparent 0.5px);
+            background-size: 24px 24px;
+            opacity: 0.03;
+            pointer-events: none;
+        }
+
+        /* 巨大なKALIタイポグラフィの調整：元の画像のバランス（画面幅いっぱいに迫る圧倒的サイズ）を忠実に再現 */
+        .hero-kali-text {
+            font-family: 'Oswald', sans-serif;
+            font-weight: 700;
+            line-height: 0.82;
+            letter-spacing: -0.02em;
+            /* 画面幅に応じて最大限に大きく、かつ見切れない計算 */
+            font-size: clamp(7.5rem, 33.5vw, 38rem);
+            user-select: none;
+            transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        /* ホバー時に文字が少し鋭く反応するエフェクト */
+        .kali-letter {
+            display: inline-block;
+            transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), color 0.3s ease;
+        }
+        .kali-letter:hover {
+            transform: translateY(-1.5%);
+            color: #222222;
+        }
+
+        /* 縦書きテキスト用 */
+        .writing-vertical {
+            writing-mode: vertical-rl;
+            text-orientation: mixed;
+        }
+
+        /* ナビゲーションのアンダーラインアニメーション */
+        .nav-link {
+            position: relative;
+        }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 0%;
+            height: 2px;
+            background-color: #111111;
+            transition: width 0.3s ease;
+        }
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        /* カリのスティック（バストン）の交差を模した斜線装飾 */
+        .strike-line {
+            position: relative;
+            overflow: hidden;
+        }
+        .strike-line::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(200, 35, 35, 0.15), transparent);
+            transition: left 0.6s ease;
+        }
+        .strike-line:hover::before {
+            left: 100%;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-kali-black selection:text-kali-white min-h-screen flex flex-col justify-between relative">
+
+    <!-- 背景の微細ドットグリッド（オリジナリティ：構造的な設計図・武道の型をイメージ） -->
+    <div class="fixed inset-0 noise-bg z-0"></div>
+
+    <!-- ==========================================
+         HEADER: 元の配置を活かしつつ、情報を整理・洗練
+         ========================================== -->
+    <header class="relative z-20 w-full px-5 sm:px-10 pt-5 pb-4 flex flex-wrap items-center justify-between border-b border-kali-black/15">
+        <!-- 左上ロゴ：重複していた下段のテキストを整理し、ブランドロゴとして確立 -->
+        <div class="flex items-center gap-3">
+            <a href="#" class="group flex items-center gap-2.5">
+                <!-- オリジナルの交差スティック（エスクリマ）ミニマルアイコン -->
+                <svg class="w-6 h-6 text-kali-black transition-transform duration-300 group-hover:rotate-90" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8">
+                    <line x1="4" y1="4" x2="20" y2="20" />
+                    <line x1="20" y1="4" x2="4" y2="20" />
+                </svg>
+                <span class="font-oswald font-bold text-xl sm:text-2xl tracking-tight uppercase">KYOTO SHIN KALI</span>
+            </a>
+            <span class="hidden md:inline-block font-mono text-[11px] px-2 py-0.5 border border-kali-black/30 rounded text-kali-black/70">
+                EST. KYOTO / JP
+            </span>
+        </div>
+
+        <!-- 右上ナビゲーション：元画像と同じスラッシュ区切りを踏襲しつつ、インタラクティブに -->
+        <nav class="hidden lg:flex items-center font-oswald font-semibold text-sm tracking-wider space-x-3">
+            <a href="#about" class="nav-link px-1">ABOUT</a>
+            <span class="text-kali-black/30">/</span>
+            <a href="#training" class="nav-link px-1">TRAINING</a>
+            <span class="text-kali-black/30">/</span>
+            <a href="#schedule" class="nav-link px-1">SCHEDULE</a>
+            <span class="text-kali-black/30">/</span>
+            <a href="#contact" class="nav-link px-1">CONTACT</a>
+            <span class="text-kali-black/30">/</span>
+            <a href="#join" class="ml-2 px-3.5 py-1 bg-kali-black text-kali-white rounded hover:bg-kali-accent transition-colors duration-300">
+                JOIN US
+            </a>
+        </nav>
+
+        <!-- モバイル用メニューボタン -->
+        <button id="menu-btn" class="lg:hidden font-oswald font-bold text-sm tracking-wider border border-kali-black px-3 py-1 rounded active:bg-kali-black active:text-kali-white">
+            MENU
+        </button>
+    </header>
+
+    <!-- モバイルメニューオーバーレイ -->
+    <div id="mobile-menu" class="fixed inset-0 bg-kali-black text-kali-white z-50 hidden flex-col justify-between p-8">
+        <div class="flex justify-between items-center border-b border-white/20 pb-4">
+            <span class="font-oswald font-bold text-xl">KYOTO SHIN KALI</span>
+            <button id="close-menu-btn" class="font-mono text-sm border border-white/40 px-3 py-1 rounded">CLOSE [X]</button>
+        </div>
+        <div class="flex flex-col space-y-6 font-oswald text-4xl font-bold tracking-tight my-auto">
+            <a href="#about" class="mobile-link hover:text-kali-accent transition-colors">01 / ABOUT</a>
+            <a href="#training" class="mobile-link hover:text-kali-accent transition-colors">02 / TRAINING</a>
+            <a href="#schedule" class="mobile-link hover:text-kali-accent transition-colors">03 / SCHEDULE</a>
+            <a href="#contact" class="mobile-link hover:text-kali-accent transition-colors">04 / CONTACT</a>
+            <a href="#join" class="mobile-link text-kali-accent">05 / JOIN US →</a>
+        </div>
+        <div class="font-noto text-xs text-white/60">
+            真狩京都 — 京都を拠点とする伝統的なフィリピン武術カリ
+        </div>
+    </div>
+
+    <!-- ==========================================
+         MAIN HERO SECTION:
+         真ん中の「KALI」の配置と大きさは元画像をほぼそのまま踏襲！
+         周囲の要素を再構築して「パクリ感」をなくし洗練させる
+         ========================================== -->
+    <main class="relative z-10 flex-grow flex flex-col justify-center w-full px-5 sm:px-10 py-6 sm:py-8">
+
+        <!-- 左端・右端の極小縦書きテキスト（元画像のディテールを継承しつつ機能化） -->
+        <div class="hidden xl:flex fixed left-3 top-1/2 -translate-y-1/2 items-center gap-3 z-20">
+            <span class="writing-vertical rotate-180 font-mono text-[10px] tracking-[0.25em] text-kali-black/60 uppercase">
+                35.0116° N, 135.7681° E — KYOTO DOJO
+            </span>
+        </div>
+        <div class="hidden xl:flex fixed right-3 top-1/2 -translate-y-1/2 items-center gap-3 z-20">
+            <a href="#join" class="writing-vertical font-oswald font-bold text-xs tracking-[0.2em] text-kali-black hover:text-kali-accent transition-colors uppercase flex items-center gap-2">
+                <span>TRIAL LESSON</span>
+                <span class="w-1.5 h-1.5 rounded-full bg-kali-accent inline-block"></span>
+            </a>
+        </div>
+
+        <!-- センターコンテナ：KALIの上下情報バーと巨大なKALI -->
+        <div class="w-full max-w-[1600px] mx-auto flex flex-col">
+
+            <!-- 【KALIの上部エリア】元画像では重複していたテキストを整理し、コンセプトとカテゴリータグへ刷新 -->
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-2 pb-2 sm:pb-3">
+                <!-- 左上：元画像で「KYOTO SHIN KALI」と重複していた場所を、武術の核心を表すステートメントへ変更 -->
+                <div class="flex items-center gap-2.5">
+                    <span class="w-2.5 h-2.5 bg-kali-accent inline-block rounded-xs"></span>
+                    <p class="font-oswald font-bold text-base sm:text-xl md:text-2xl tracking-tight uppercase">
+                        FILIPINO MARTIAL ARTS / ESKRIMA • ARNIS
+                    </p>
+                </div>
+
+                <!-- 右上：元画像の英文＋日本語説明を整理し、シャープなタイポグラフィに -->
+                <div class="md:text-right">
+                    <p class="font-oswald font-semibold text-xs sm:text-sm tracking-wider uppercase text-kali-black/80">
+                        TRADITIONAL WEAPONRY &amp; EMPTY HAND COMBAT
+                    </p>
+                    <p class="font-noto font-bold text-xs sm:text-sm text-kali-black">
+                        京都を拠点とする伝統的なフィリピン武術カリ
+                    </p>
+                </div>
+            </div>
+
+            <!-- 【主役：真ん中の巨大「KALI」】配置・大きさ・インパクトを忠実に踏襲 -->
+            <div class="relative w-full flex justify-center items-center my-1 sm:my-2 group">
+                <!-- 背景にうっすらと交差する幾何学ライン（カリの打撃軌道「アングル」を象徴するオリジナル演出） -->
+                <svg class="absolute inset-0 w-full h-full pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-500" preserveAspectRatio="none" viewBox="0 0 100 100">
+                    <line x1="15" y1="0" x2="85" y2="100" stroke="#C82323" stroke-width="0.25" stroke-dasharray="1 1" />
+                    <line x1="85" y1="0" x2="15" y2="100" stroke="#C82323" stroke-width="0.25" stroke-dasharray="1 1" />
+                </svg>
+
+                <h1 class="hero-kali-text text-kali-black text-center w-full flex justify-between items-center tracking-tighter" aria-label="KALI">
+                    <span class="kali-letter">K</span>
+                    <span class="kali-letter">A</span>
+                    <span class="kali-letter">L</span>
+                    <span class="kali-letter">I</span>
+                </h1>
+            </div>
+
+            <!-- 【KALIの下部エリア】元画像のレイアウトバランス（左下に情報、右下に「真狩京都」）を継承しつつ刷新 -->
+            <div class="grid grid-cols-1 md:grid-cols-12 items-end gap-4 pt-2 sm:pt-4 border-t border-kali-black/20">
+                
+                <!-- 左下：重複していた説明文の代わりに、実践的な要素（3つの柱）と体験への導線を配置 -->
+                <div class="md:col-span-7 flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-8">
+                    <div>
+                        <span class="font-mono text-[10px] uppercase tracking-widest text-kali-black/50 block">DISCIPLINES</span>
+                        <p class="font-oswald font-bold text-sm sm:text-base tracking-wide uppercase">
+                            01. BASTON (STICK) &nbsp;/&nbsp; 02. DAGGER &nbsp;/&nbsp; 03. PANANTUKAN
+                        </p>
+                    </div>
+                    <div class="hidden sm:block h-8 w-[1px] bg-kali-black/20"></div>
+                    <div>
+                        <a href="#join" class="strike-line inline-flex items-center gap-2 font-noto font-bold text-xs sm:text-sm bg-kali-black text-kali-white px-4 py-2 rounded hover:bg-kali-accent transition-colors">
+                            <span>体験稽古・見学のお申し込み</span>
+                            <span class="font-mono">→</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- 右下：元画像の象徴的な「真狩京都」を力強く配置し、ルビ的な英語表記を添える -->
+                <div class="md:col-span-5 flex flex-col items-start md:items-end justify-end">
+                    <span class="font-mono text-[10px] tracking-[0.2em] text-kali-black/60 uppercase mb-0.5">
+                        SHIN KALI KYOTO — DOJO
+                    </span>
+                    <div class="font-noto font-black text-4xl sm:text-5xl md:text-6xl tracking-tight leading-none text-kali-black">
+                        真狩京都
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </main>
+
+    <!-- ==========================================
+         FOOTER / SUB-INFO BAR:
+         トップページとしての完成度を高めるミニマルなフッターバー
+         ========================================== -->
+    <footer class="relative z-20 w-full px-5 sm:px-10 py-3.5 border-t border-kali-black/15 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs">
+        <div class="flex items-center gap-4 font-mono text-[11px] text-kali-black/70">
+            <span>NEXT SESSION: SAT 14:00 - 16:00 @ KYOTO CITY</span>
+            <span class="hidden md:inline text-kali-accent font-bold">● BEGINNERS WELCOME</span>
+        </div>
+        <div class="font-mono text-[11px] text-kali-black/60">
+            &copy; KYOTO SHIN KALI. ALL RIGHTS RESERVED.
+        </div>
+    </footer>
+
+    <!-- インタラクション用スクリプト（モバイルメニュー開閉・メッセージボックス表示） -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const menuBtn = document.getElementById('menu-btn');
+            const closeMenuBtn = document.getElementById('close-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const mobileLinks = document.querySelectorAll('.mobile-link');
+
+            // モバイルメニューの開閉
+            menuBtn.addEventListener('click', () => {
+                mobileMenu.classList.remove('hidden');
+                mobileMenu.classList.add('flex');
+            });
+
+            const closeMenu = () => {
+                mobileMenu.classList.add('hidden');
+                mobileMenu.classList.remove('flex');
+            };
+
+            closeMenuBtn.addEventListener('click', closeMenu);
+            mobileLinks.forEach(link => link.addEventListener('click', closeMenu));
+        });
+    </script>
+</body>
+</html>

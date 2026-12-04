@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KALIやろうぜ！ — KYOTO SHIN KALI 公式勧誘サイト</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Dela Gothic One, Noto Sans JP, Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Noto+Sans+JP:wght@500;700;900&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'manga': ['"Dela Gothic One"', 'sans-serif'],
+                        'sans-jp': ['"Noto Sans JP"', 'sans-serif'],
+                        'jakarta': ['"Plus Jakarta Sans"', 'sans-serif'],
+                    },
+                    colors: {
+                        'paper-gray': '#EAEAEA',
+                        'paper-light': '#F4F4F4',
+                        'ink-black': '#141414',
+                        'jump-red': '#E60012',
+                        'eguchi-cyan': '#00A8E8',
+                        'eguchi-pink': '#FF4D6D',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #EAEAEA;
+            color: #141414;
+            overflow-x: hidden;
+        }
+
+        /* 漫画雑誌・新聞紙の微細な紙質テクスチャ */
+        .manga-paper {
+            background-color: #EBEBEB;
+            background-image: radial-gradient(#CCCCCC 0.65px, transparent 0.65px);
+            background-size: 12px 12px;
+        }
+
+        /* 黒ベタ白抜き・粗めスタンプ風見出し */
+        .stamp-headline {
+            background-color: #141414;
+            color: #FFFFFF;
+            display: inline-block;
+            padding: 0.15em 0.45em;
+            box-shadow: 3px 3px 0px rgba(0,0,0,0.18);
+            transform: rotate(-1.2deg);
+        }
+
+        /* 縦の二重罫線（見本画像の左右仕切り線） */
+        .double-divider-right {
+            border-right: 4px double #141414;
+        }
+        @media (max-width: 1023px) {
+            .double-divider-right {
+                border-right: none;
+                border-bottom: 4px double #141414;
+            }
+        }
+    </style>
+</head>
+<body class="manga-paper min-h-screen selection:bg-jump-red selection:text-white">
+
+    <!-- 全体2カラムレイアウト（見本画像の構成を忠実に再現） -->
+    <div class="max-w-[1360px] mx-auto min-h-screen flex flex-col lg:flex-row">
+
+        <!-- ==========================================
+             LEFT SIDEBAR: ロゴ・赤帯・番号付きメニュー・左下キャラクター
+             ========================================== -->
+        <aside class="w-full lg:w-[270px] xl:w-[290px] shrink-0 double-divider-right px-5 pt-6 pb-4 flex flex-col justify-between bg-[#E4E4E4]/80 relative z-20">
+            
+            <div>
+                <!-- ロゴステッカー：「KALIやろうぜ！」吹き出し枠 -->
+                <a href="#" class="block group mb-4">
+                    <div class="relative bg-white border-[4px] border-ink-black p-3 shadow-[4px_4px_0px_#141414] transition-transform group-hover:-translate-y-0.5">
+                        <!-- 右上の吹き出しツノ -->
+                        <div class="hidden sm:block absolute -right-5 top-3 w-5 h-5 bg-white border-t-[4px] border-r-[4px] border-ink-black transform skew-x-[-25deg]"></div>
+                        <div class="font-manga text-4xl xl:text-[2.6rem] leading-none tracking-tight text-ink-black text-center">
+                            KALI
+                        </div>
+                        <div class="mt-1.5 bg-jump-red text-white font-manga text-lg xl:text-xl leading-tight py-1 px-2 text-center tracking-wider">
+                            やろうぜ！
+                        </div>
+                    </div>
+                </a>
+
+                <!-- 赤帯キャッチ（見本の「総計200作品以上が大集結...」部分） -->
+                <div class="bg-jump-red text-white px-2.5 py-2 mb-5 font-sans-jp text-[11px] font-black leading-snug tracking-tight shadow-sm">
+                    初心者・未経験者大歓迎！<br>
+                    京都真狩会の公式カリ勧誘サイト
+                </div>
+
+                <!-- 番号付きメニューリスト（[01]〜[05]） -->
+                <nav class="divide-y divide-ink-black/40 border-t border-b border-ink-black/40 font-sans-jp">
+                    <a href="#pickup" class="py-2.5 px-1 flex items-center gap-2.5 hover:bg-white/70 transition-colors group">
+                        <span class="font-jakarta text-[10px] font-extrabold text-gray-500">[01]</span>
+                        <span class="font-black text-sm tracking-tight group-hover:text-jump-red transition-colors">カリの魅力</span>
+                    </a>
+                    <a href="#training" class="py-2.5 px-1 flex items-center gap-2.5 hover:bg-white/70 transition-colors group">
+                        <span class="font-jakarta text-[10px] font-extrabold text-gray-500">[02]</span>
+                        <span class="font-black text-sm tracking-tight group-hover:text-jump-red transition-colors">稽古メニュー</span>
+                    </a>
+                    <a href="#schedule" class="py-2.5 px-1 flex items-center gap-2.5 hover:bg-white/70 transition-colors group">
+                        <span class="font-jakarta text-[10px] font-extrabold text-gray-500">[03]</span>
+                        <span class="font-black text-sm tracking-tight group-hover:text-jump-red transition-colors">スケジュール一覧</span>
+                    </a>
+                    <a href="#poster" class="py-2.5 px-1 flex items-center gap-2.5 hover:bg-white/70 transition-colors group">
+                        <span class="font-jakarta text-[10px] font-extrabold text-gray-500">[04]</span>
+                        <span class="font-black text-sm tracking-tight group-hover:text-jump-red transition-colors">体験見学ポスター</span>
+                    </a>
+                    <a href="#trial" class="py-2.5 px-1 flex items-center gap-2.5 hover:bg-white/70 transition-colors group">
+                        <span class="font-jakarta text-[10px] font-extrabold text-gray-500">[05]</span>
+                        <span class="font-black text-sm tracking-tight group-hover:text-jump-red transition-colors">体験予約・シェア</span>
+                    </a>
+                </nav>
+            </div>
+
+            <!-- 左下：江口寿史風ワンポイントキャラクター（スティックを肩に担ぐクールな青年） -->
+            <div class="hidden lg:block mt-8 pt-2 relative select-none">
+                <svg class="w-48 h-auto mx-auto drop-shadow-sm" viewBox="0 0 220 210" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <!-- 江口寿史風のクリーンな主線と網点トーン陰影 -->
+                    <!-- ラタンスティック（右肩に担ぐ） -->
+                    <rect x="28" y="34" width="165" height="9" rx="4.5" transform="rotate(-24 28 34)" fill="#FFFFFF" stroke="#141414" stroke-width="2.5"/>
+                    <line x1="65" y1="22" x2="70" y2="31" stroke="#141414" stroke-width="2"/>
+                    <line x1="115" y1="1" x2="120" y2="10" stroke="#141414" stroke-width="2"/>
+                    <!-- 80s風ナイロンジャケット（白×黒のメリハリ） -->
+                    <path d="M45 205 C48 158, 70 135, 110 135 C150 135, 174 158, 178 205 Z" fill="#FFFFFF" stroke="#141414" stroke-width="2.8"/>
+                    <!-- 襟と胸の斜めライン（スポーティな切り返し） -->
+                    <path d="M72 142 L110 178 L148 142" fill="none" stroke="#141414" stroke-width="2.8"/>
+                    <path d="M55 172 L168 172" stroke="#141414" stroke-width="2"/>
+                    <text x="82" y="166" font-family="'Plus Jakarta Sans', sans-serif" font-weight="800" font-size="11" fill="#141414" letter-spacing="1">KYOTO</text>
+                    <!-- 首 -->
+                    <path d="M98 112 L98 140 L122 140 L122 112" fill="#FFFFFF" stroke="#141414" stroke-width="2.5"/>
+                    <!-- 顔の輪郭（シャープで端正な江口ライン） -->
+                    <path d="M84 72 C84 102, 96 118, 110 118 C124 118, 136 102, 136 72 C136 52, 124 44, 110 44 C96 44, 84 52, 84 72 Z" fill="#FFFFFF" stroke="#141414" stroke-width="2.6"/>
+                    <!-- 凛々しい眉と涼しげな目元 -->
+                    <path d="M91 74 Q98 70 105 74" stroke="#141414" stroke-width="2.4" stroke-linecap="round"/>
+                    <path d="M115 74 Q122 70 129 74" stroke="#141414" stroke-width="2.4" stroke-linecap="round"/>
+                    <ellipse cx="98" cy="80" rx="4.2" ry="2.6" fill="#141414"/>
+                    <circle cx="97" cy="79" r="1" fill="#FFFFFF"/>
+                    <ellipse cx="122" cy="80" rx="4.2" ry="2.6" fill="#141414"/>
+                    <circle cx="121" cy="79" r="1" fill="#FFFFFF"/>
+                    <!-- 鼻筋とニヤッとした爽やかな口元 -->
+                    <path d="M110 81 L108 93 L112 94" stroke="#141414" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M101 102 Q111 107 121 100" stroke="#141414" stroke-width="2.2" stroke-linecap="round"/>
+                    <!-- サラサラの黒髪マッシュヘア（白ハイライト入り） -->
+                    <path d="M81 78 C77 52, 92 36, 112 36 C132 36, 145 52, 140 78 C136 66, 129 58, 122 65 C117 55, 108 55, 102 66 C95 57, 87 64, 81 78 Z" fill="#141414"/>
+                    <!-- 髪ツヤのホワイトライン -->
+                    <path d="M93 48 Q110 42 127 48" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="10 4 16 4"/>
+                    <!-- スティックを握る手 -->
+                    <rect x="64" y="54" width="22" height="18" rx="7" transform="rotate(-24 64 54)" fill="#FFFFFF" stroke="#141414" stroke-width="2.5"/>
+                </svg>
+            </div>
+
+        </aside>
+
+        <!-- ==========================================
+             RIGHT MAIN AREA: 煽り見出し・熱血リード文・江口寿史風メインビジュアル・下部セクション
+             ========================================== -->
+        <main class="flex-1 px-6 sm:px-10 pt-6 sm:pt-8 pb-10 relative overflow-hidden">
+
+            <!-- 上部ヒーローエリア（黒ベタ見出し＋縦長モノローグ＋右側の江口寿史風メインイラスト） -->
+            <section class="relative min-h-[500px] sm:min-h-[540px] flex flex-col justify-between">
+                
+                <!-- 左上〜中段のテキストブロック -->
+                <div class="relative z-20 max-w-xl">
+                    <!-- 2段の黒ベタ白抜きスタンプ見出し（完全オリジナルコピー） -->
+                    <h1 class="font-manga text-3xl sm:text-5xl xl:text-[3.3rem] leading-[1.15] tracking-tight mb-5">
+                        <span class="stamp-headline mb-1.5">カラダが刻む、</span><br>
+                        <span class="stamp-headline">最速のリズム。</span>
+                    </h1>
+
+                    <!-- オリジナルのリード文（カリの軽快さ・三角の理・京都の道場） -->
+                    <div class="font-sans-jp text-xs sm:text-[13px] font-bold leading-[1.85] text-ink-black max-w-[295px] sm:max-w-[335px] bg-[#EBEBEB]/85 backdrop-blur-[1px] pr-2">
+                        <p>2本のスティックが交差する、乾いた打撃音。</p>
+                        <p>止まらないステップと、三角を描くフットワーク。</p>
+                        <p>フィリピン伝統武術「カリ」は、力まかせの格闘技じゃない。</p>
+                        <p>相手の動きを読み、流れに乗り、</p>
+                        <p>武器の理（ことわり）から素手の自由までを繋ぐ</p>
+                        <p>驚くほど合理的で、最高にクールな武術だ。</p>
+                        <p>経験も、筋力も、最初はまったくいらない。</p>
+                        <p>仕事帰りや休日の京都で、スティックを握るだけ。</p>
+                        <p>昨日までの自分より、一歩速く、一歩軽やかに。</p>
+                        <p>新しい感覚のスイッチを、今ここで入れよう。</p>
+                    </div>
+
+                    <!-- 締めの「KALIやろうぜ！」極太キャッチ -->
+                    <div class="mt-3 font-manga text-2xl sm:text-3xl tracking-tight text-ink-black">
+                        KALIやろうぜ！
+                    </div>
+                </div>
+
+                <!-- 右側からダイナミックに迫り出す「江口寿史風」メインキャラクターイラスト群 -->
+                <div class="mt-6 lg:mt-0 lg:absolute lg:-right-4 lg:top-0 w-full sm:w-[480px] xl:w-[550px] ml-auto z-10 pointer-events-none select-none">
+                    <svg class="w-full h-auto" viewBox="0 0 540 540" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <!-- 繊細な網点スクリーントーン -->
+                            <pattern id="fineTone" x="0" y="0" width="4" height="4" patternUnits="userSpaceOnUse">
+                                <circle cx="1.5" cy="1.5" r="0.75" fill="#141414" fill-opacity="0.22"/>
+                            </pattern>
+                        </defs>
+
+                        <!-- 背景の軽やかなアクセントライン（80sシティポップ・レコードジャケット風の幾何学フレーム） -->
+                        <circle cx="355" cy="215" r="145" stroke="#141414" stroke-width="1" stroke-dasharray="4 4" opacity="0.35"/>
+                        <line x1="140" y1="80" x2="510" y2="80" stroke="#141414" stroke-width="0.8" opacity="0.25"/>
+                        <line x1="180" y1="450" x2="520" y2="450" stroke="#141414" stroke-width="0.8" opacity="0.25"/>
+
+                        <!-- =========================================
+                             江口寿史風：ファッション誌の表紙のようなクール＆スタイリッシュな女性
+                             （細く伸びやかなペン線・大人びた美しい斜め横顔・白Tシャツ＆デニムの抜け感＋ラタンスティック）
+                             ========================================= -->
+                        <g transform="translate(155, 25)">
+
+                            <!-- 背後で軽やかに構えた1本目のラタンスティック（細いペン画タッチ） -->
+                            <g transform="rotate(-32 230 160)">
+                                <rect x="115" y="156" width="275" height="7.5" rx="3.75" fill="#FFFFFF" stroke="#141414" stroke-width="1.8"/>
+                                <!-- ラタンの節 -->
+                                <path d="M165 156 V163.5 M235 156 V163.5 M305 156 V163.5" stroke="#141414" stroke-width="1.2"/>
+                            </g>
+
+                            <!-- しなやかな長い黒髪（後ろ髪の流れ・繊細な毛束の線） -->
+                            <path d="M178 95 C165 135, 160 175, 168 205 C174 195, 180 180, 184 165" stroke="#141414" stroke-width="1.8" fill="#141414"/>
+                            <path d="M254 88 C275 125, 286 170, 276 212 C268 198, 262 182, 258 168" stroke="#141414" stroke-width="1.8" fill="#141414"/>
+
+                            <!-- スタイリッシュな半袖白Tシャツ（程よいルーズ感と美しいドレープのシワ線） -->
+                            <path d="M162 212 C142 222, 126 242, 118 268 L148 278 L156 258 L152 385 L278 385 L274 260 L286 278 L314 265 C304 238, 286 218, 264 210 C244 203, 184 203, 162 212 Z" fill="#FFFFFF" stroke="#141414" stroke-width="2"/>
+                            
+                            <!-- Tシャツの影（江口作品らしい最小限のトーンと洗練されたシワの線） -->
+                            <path d="M254 212 C268 235, 274 295, 275 384 L248 384 C250 325, 248 258, 240 215 Z" fill="url(#fineTone)"/>
+                            <!-- 鎖骨〜胸元のドレープ線 -->
+                            <path d="M184 210 Q212 232 242 210" fill="none" stroke="#141414" stroke-width="2.2"/>
+                            <path d="M174 252 Q196 264 218 256" fill="none" stroke="#141414" stroke-width="1.2"/>
+                            <path d="M212 288 Q236 296 256 286" fill="none" stroke="#141414" stroke-width="1.2"/>
+                            <path d="M164 318 Q188 326 208 318" fill="none" stroke="#141414" stroke-width="1.2"/>
+
+                            <!-- 胸元のシンプルなロゴプリント -->
+                            <text x="184" y="276" font-family="'Plus Jakarta Sans', sans-serif" font-weight="800" font-size="11" fill="#141414" letter-spacing="2.5">SHIN KALI</text>
+
+                            <!-- ハイウエストのヴィンテージデニム（インディゴの網点＋白のハイライトステッチ） -->
+                            <path d="M152 385 L144 510 L286 510 L278 385 Z" fill="#141414"/>
+                            <path d="M155 388 L149 508 L210 508 L212 392 Z" fill="url(#fineTone)"/>
+                            <!-- ベルトラインとポケットの繊細な白線 -->
+                            <line x1="151" y1="402" x2="279" y2="402" stroke="#FFFFFF" stroke-width="1.2" stroke-dasharray="4 2"/>
+                            <path d="M154 416 Q174 428 182 404" fill="none" stroke="#FFFFFF" stroke-width="1.2"/>
+                            <path d="M276 416 Q256 428 248 404" fill="none" stroke="#FFFFFF" stroke-width="1.2"/>
+                            <line x1="214" y1="404" x2="214" y2="510" stroke="#FFFFFF" stroke-width="1.2"/>
+
+                            <!-- 華奢でしなやかな左腕（スティックを軽やかに持つ） -->
+                            <path d="M126 271 C112 308, 102 345, 96 378 C94 388, 106 392, 112 382 C122 352, 134 314, 146 278" fill="#FFFFFF" stroke="#141414" stroke-width="1.8"/>
+                            <!-- 肘の繊細な線 -->
+                            <path d="M114 324 Q120 328 124 322" fill="none" stroke="#141414" stroke-width="1.1"/>
+
+                            <!-- 前方で水平〜斜めに構えるメインのラタンスティック -->
+                            <g transform="rotate(14 185 375)">
+                                <rect x="45" y="368" width="285" height="8" rx="4" fill="#FFFFFF" stroke="#141414" stroke-width="2"/>
+                                <path d="M110 368 V376 M185 368 V376 M260 368 V376" stroke="#141414" stroke-width="1.3"/>
+                            </g>
+
+                            <!-- スティックを添える指先（江口寿史風の長く美しい指） -->
+                            <g transform="translate(88, 364)">
+                                <path d="M4 12 C2 6, 8 2, 14 4 L24 6 C28 8, 28 16, 22 18 L8 18 C4 18, 2 15, 4 12 Z" fill="#FFFFFF" stroke="#141414" stroke-width="1.6"/>
+                                <line x1="10" y1="5" x2="10" y2="15" stroke="#141414" stroke-width="1.1"/>
+                                <line x1="16" y1="5" x2="16" y2="15" stroke="#141414" stroke-width="1.1"/>
+                                <line x1="21" y1="6" x2="21" y2="15" stroke="#141414" stroke-width="1.1"/>
+                            </g>
+
+                            <!-- 右腕（腰のあたりでスティックを支える） -->
+                            <path d="M306 268 C318 305, 312 348, 284 386 L268 380 C288 345, 294 310, 286 278" fill="#FFFFFF" stroke="#141414" stroke-width="1.8"/>
+
+                            <!-- すっと伸びた美しい首と鎖骨のライン -->
+                            <path d="M198 164 L196 212 L230 212 L228 164" fill="#FFFFFF" stroke="#141414" stroke-width="1.8"/>
+                            <!-- 顎下の繊細な影トーン -->
+                            <path d="M198 166 C206 176, 220 176, 228 166 L228 182 C218 188, 206 186, 198 180 Z" fill="url(#fineTone)"/>
+                            <!-- 鎖骨 -->
+                            <path d="M178 216 Q198 222 208 218" fill="none" stroke="#141414" stroke-width="1.2"/>
+                            <path d="M248 216 Q228 222 218 218" fill="none" stroke="#141414" stroke-width="1.2"/>
+
+                            <!-- =====================================
+                                 江口寿史風の「美人画」頭部（少し斜め横を向いたクールでアンニュイな表情）
+                                 ===================================== -->
+                            <g transform="translate(166, 48)">
+                                <!-- 輪郭：ほっそりとした美しい顎のラインと耳 -->
+                                <path d="M22 68 C20 96, 30 116, 46 122 C64 126, 82 108, 86 78 C88 52, 74 34, 52 34 C32 34, 22 48, 22 68 Z" fill="#FFFFFF" stroke="#141414" stroke-width="1.9"/>
+                                <!-- 左耳と小さなフープピアス -->
+                                <path d="M84 74 C91 72, 93 84, 85 90" fill="#FFFFFF" stroke="#141414" stroke-width="1.6"/>
+                                <circle cx="86" cy="94" r="4" fill="none" stroke="#141414" stroke-width="1.3"/>
+
+                                <!-- 細く自然なアーチ眉 -->
+                                <path d="M26 64 Q34 60 43 63" fill="none" stroke="#141414" stroke-width="1.5" stroke-linecap="round"/>
+                                <path d="M55 63 Q65 59 74 63" fill="none" stroke="#141414" stroke-width="1.5" stroke-linecap="round"/>
+
+                                <!-- 涼しげで大人っぽい切れ長の瞳（上まぶたの二重線＋黒目のグラデーション＋小さなハイライト） -->
+                                <!-- 左目（少し斜め向きなのでやや細め） -->
+                                <path d="M26 71 Q34 67 42 71" fill="none" stroke="#141414" stroke-width="2" stroke-linecap="round"/>
+                                <path d="M28 68 Q34 65 40 68" fill="none" stroke="#141414" stroke-width="0.9"/>
+                                <ellipse cx="34" cy="72.5" rx="3.4" ry="3.8" fill="#141414"/>
+                                <circle cx="33" cy="71" r="1.2" fill="#FFFFFF"/>
+
+                                <!-- 右目 -->
+                                <path d="M56 71 Q65 67 74 71" fill="none" stroke="#141414" stroke-width="2" stroke-linecap="round"/>
+                                <path d="M58 68 Q65 65 72 68" fill="none" stroke="#141414" stroke-width="0.9"/>
+                                <ellipse cx="64" cy="72.5" rx="3.8" ry="4" fill="#141414"/>
+                                <circle cx="63" cy="71" r="1.3" fill="#FFFFFF"/>
+
+                                <!-- すっと通った繊細な鼻筋 -->
+                                <path d="M45 73 L42 88 L46 90" fill="none" stroke="#141414" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+
+                                <!-- 少し口角を上げたクールな唇（上唇の山と下唇の影） -->
+                                <path d="M38 102 Q43 100 46 101 Q49 100 55 102" fill="none" stroke="#141414" stroke-width="1.5" stroke-linecap="round"/>
+                                <path d="M41 106 Q46 108 51 106" fill="none" stroke="#141414" stroke-width="1.2" stroke-linecap="round"/>
+
+                                <!-- 黒髪ミディアムボブ（繊細な毛先のニュアンスと白抜きハイライト） -->
+                                <path d="M16 84 C12 42, 30 18, 56 18 C82 18, 98 42, 95 92 C92 78, 88 64, 83 54 L80 68 L74 50 L66 64 L58 46 L48 63 L40 48 L32 64 L26 52 C22 64, 19 75, 16 84 Z" fill="#141414"/>
+                                <!-- サイドの流れる毛束 -->
+                                <path d="M16 84 C14 106, 18 124, 24 134 C22 118, 22 102, 24 88" fill="#141414"/>
+                                <path d="M95 90 C96 112, 92 132, 84 142 C87 124, 88 106, 86 92" fill="#141414"/>
+                                <!-- 髪のツヤの細いホワイトライン -->
+                                <path d="M28 38 Q42 32 54 36 M62 36 Q74 32 84 40" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round"/>
+                            </g>
+
+                        </g>
+                    </svg>
+                </div>
+
+            </section>
+
+            <!-- ==========================================
+                 BOTTOM SECTION: 見本画像の「運動部」極太文字 ＋ 右側の特集カード枠
+                 ========================================== -->
+            <section id="pickup" class="mt-6 pt-5 border-t-[3px] border-ink-black grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch relative z-20">
+                
+                <!-- 左側：特大の縦積み極太タイポグラフィ（「実戦武術」／「伝統カリ」） -->
+                <div class="lg:col-span-5 flex flex-col justify-between select-none">
+                    <div class="font-manga text-6xl sm:text-7xl xl:text-[5.2rem] leading-[0.95] tracking-tighter text-ink-black">
+                        実戦<br>
+                        武術<br>
+                        カリ
+                    </div>
+                    <div class="mt-4 flex items-center gap-2">
+                        <span class="bg-ink-black text-white font-jakarta text-[10px] font-extrabold px-2 py-0.5 tracking-widest uppercase">
+                            KYOTO SHIN KALI
+                        </span>
+                        <span class="font-sans-jp text-xs font-bold text-gray-600">
+                            スティック・短剣・素手の理
+                        </span>
+                    </div>
+                </div>
+
+                <!-- 右側：見本画像の右下枠（CAPTAIN TSUBASAカード枠）をオマージュした体験・カリ特集カード -->
+                <div id="trial" class="lg:col-span-7 bg-[#DCDCDC] p-4 sm:p-5 border border-ink-black/20">
+                    <div class="bg-white border-[3px] border-ink-black p-5 sm:p-6 shadow-[5px_5px_0px_#141414] flex flex-col sm:flex-row items-center justify-between gap-6 relative overflow-hidden">
+                        
+                        <!-- カード左テキスト（見本画像のグリーンの見出し＋大きなナンバー「1」） -->
+                        <div class="relative z-10 flex-1">
+                            <div class="font-jakarta font-extrabold italic text-2xl sm:text-3xl leading-none text-[#008C45] tracking-tight uppercase mb-2">
+                                KYOTO<br>
+                                SHIN KALI
+                            </div>
+                            <div class="flex items-baseline gap-2 mb-3">
+                                <span class="font-jakarta font-extrabold text-4xl sm:text-5xl text-[#008C45] leading-none">1</span>
+                                <span class="font-sans-jp text-xs sm:text-sm font-black text-ink-black">
+                                    回から気軽に体験できる！
+                                </span>
+                            </div>
+                            <p class="font-sans-jp text-xs text-gray-600 leading-relaxed mb-4">
+                                道具（ラタンスティック）はすべて無料貸出。運動経験ゼロでも、軽快なフットワークと攻防の楽しさを体感できます。
+                            </p>
+                            <a href="#reserve-modal" onclick="document.getElementById('trialModal').classList.remove('hidden'); return false;" class="inline-flex items-center gap-2 bg-jump-red hover:bg-ink-black text-white font-sans-jp font-black text-xs sm:text-sm px-5 py-2.5 transition-colors shadow-[3px_3px_0px_#141414]">
+                                <span>無料体験・見学に申し込む</span>
+                                <span>▶</span>
+                            </a>
+                        </div>
+
+                        <!-- カード右：ポップなミニキャラ＆トライアングル図解 -->
+                        <div class="w-36 sm:w-40 shrink-0 flex flex-col items-center justify-center">
+                            <svg class="w-full h-auto" viewBox="0 0 150 150" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <!-- 1重トライアングル（カリの基本フットワーク） -->
+                                <polygon points="75,14 136,124 14,124" stroke="#008C45" stroke-width="3" fill="#F2FBF6"/>
+                                <!-- 元気にスティックを振るデフォルメキャラ -->
+                                <circle cx="75" cy="68" r="22" fill="#FFFFFF" stroke="#141414" stroke-width="2.5"/>
+                                <!-- ボブヘア -->
+                                <path d="M52 68 C52 48, 98 48, 98 68 C92 58, 84 56, 75 60 C66 56, 58 58, 52 68 Z" fill="#141414"/>
+                                <!-- キラキラ笑顔 -->
+                                <circle cx="67" cy="69" r="2.5" fill="#141414"/>
+                                <circle cx="83" cy="69" r="2.5" fill="#141414"/>
+                                <path d="M68 77 Q75 84 82 77" stroke="#141414" stroke-width="2.2" stroke-linecap="round"/>
+                                <!-- クロススティック -->
+                                <line x1="36" y1="108" x2="114" y2="82" stroke="#141414" stroke-width="4" stroke-linecap="round"/>
+                                <line x1="114" y1="108" x2="36" y2="82" stroke="#E60012" stroke-width="4" stroke-linecap="round"/>
+                            </svg>
+                            <span class="font-jakarta text-[10px] font-extrabold tracking-widest text-gray-500 mt-1">
+                                TRIANGLE STEP
+                            </span>
+                        </div>
+
+                    </div>
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+    <!-- 無料体験予約モーダル（alert不使用のカスタムUI） -->
+    <div id="trialModal" class="hidden fixed inset-0 bg-ink-black/60 z-50 flex items-center justify-center p-4">
+        <div class="bg-white border-[4px] border-ink-black max-w-md w-full p-6 shadow-[8px_8px_0px_#E60012] relative">
+            <button onclick="document.getElementById('trialModal').classList.add('hidden')" class="absolute top-3 right-3 w-8 h-8 bg-ink-black text-white font-bold flex items-center justify-center hover:bg-jump-red transition-colors">
+                ✕
+            </button>
+            <div class="inline-block bg-jump-red text-white font-manga text-sm px-2.5 py-0.5 mb-2">
+                KALIやろうぜ！
+            </div>
+            <h2 class="font-manga text-2xl text-ink-black mb-2">無料体験・道場見学</h2>
+            <p class="font-sans-jp text-xs text-gray-600 mb-4 leading-relaxed">
+                京都市内の稽古場にて随時体験を受け付けています。動きやすい服装と室内シューズだけで参加可能です！
+            </p>
+            <div class="bg-paper-gray p-3 border border-ink-black/20 text-xs font-sans-jp space-y-1.5 mb-5">
+                <div><span class="font-black">開催曜日：</span>毎週 水曜 19:30〜 / 土曜 14:00〜</div>
+                <div><span class="font-black">持ち物：</span>動きやすい服・飲み物（スティック無料貸出）</div>
+                <div><span class="font-black">場所：</span>京都市中京区・武道スタジオ</div>
+            </div>
+            <button onclick="document.getElementById('trialModal').classList.add('hidden')" class="w-full bg-ink-black hover:bg-jump-red text-white font-sans-jp font-black text-sm py-3 transition-colors">
+                閉じる
+            </button>
+        </div>
+    </div>
+
+</body>
+</html>

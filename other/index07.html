@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KYOTO SHIN KALI — 真狩京都 | Tactical & Industrial System</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Chakra Petch, JetBrains Mono, Noto Sans JP -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=JetBrains+Mono:wght@400;500;700&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'mech': ['"Chakra Petch"', 'sans-serif'],
+                        'mono': ['"JetBrains Mono"', 'monospace'],
+                        'sans-jp': ['"Noto Sans JP"', 'sans-serif'],
+                    },
+                    colors: {
+                        'alloy': '#E6E8E6',       /* 明るいアルミ・スチールグレー（重くならない無彩色ベース） */
+                        'plate': '#F4F5F4',       /* 装甲パネル風のオフホワイト */
+                        'olive': '#4B5342',       /* 落ち着いたタクティカル・オリーブドラブ */
+                        'hazard': '#D9531E',      /* 産業機械のレスキューオレンジ（非蛍光・ソリッド） */
+                        'steel': '#1C1E1C',       /* ガンメタルブラック */
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #E6E8E6;
+            color: #1C1E1C;
+            overflow-x: hidden;
+        }
+
+        /* インダストリアル・面取り（チャンファー）カット枠 */
+        .chamfer-box {
+            clip-path: polygon(
+                14px 0, 100% 0, 
+                100% calc(100% - 14px), calc(100% - 14px) 100%, 
+                0 100%, 0 14px
+            );
+        }
+
+        /* ボルト（リベット）装飾 */
+        .rivet {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background-color: #9CA3AF;
+            box-shadow: inset 1px 1px 1px rgba(0,0,0,0.4);
+        }
+
+        /* キャタピラ（無限軌道）風の目盛りパターン */
+        .tread-pattern {
+            background-image: repeating-linear-gradient(
+                90deg,
+                #1C1E1C 0px,
+                #1C1E1C 4px,
+                transparent 4px,
+                transparent 10px
+            );
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between p-3 sm:p-6 selection:bg-olive selection:text-white">
+
+    <!-- ==========================================
+         外枠シャーシ（堅牢なフレーム構造）
+         ========================================== -->
+    <div class="max-w-7xl w-full mx-auto flex-grow flex flex-col justify-between border-2 border-steel bg-plate shadow-sm">
+
+        <!-- ==========================================
+             TOP SPEC BAR:
+             計器パネル・シリアルナンバー風のヘッダー
+             ========================================== -->
+        <header class="border-b-2 border-steel bg-alloy px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-4">
+            
+            <!-- 左：モデルナンバー＆ブランド名 -->
+            <div class="flex items-center gap-4">
+                <div class="flex items-center gap-1.5">
+                    <span class="rivet"></span>
+                    <span class="bg-steel text-plate font-mono font-bold text-[11px] px-2 py-0.5 tracking-wider">
+                        UNIT // KSK-01
+                    </span>
+                </div>
+                <a href="#" class="font-mech font-bold text-lg sm:text-xl tracking-wider text-steel uppercase">
+                    KYOTO SHIN KALI <span class="text-xs font-sans-jp font-bold text-olive ml-1">[真狩京都]</span>
+                </a>
+            </div>
+
+            <!-- 中央：稼働ステータス計器 -->
+            <div class="hidden lg:flex items-center gap-6 font-mono text-[11px] text-steel/80">
+                <div class="flex items-center gap-2">
+                    <span class="w-2 h-2 bg-olive"></span>
+                    <span>SYS: FILIPINO MARTIAL ARTS</span>
+                </div>
+                <div class="flex items-center gap-2">
+                    <span class="w-2 h-2 bg-hazard"></span>
+                    <span>LOC: 35.0116° N, 135.7681° E (KYOTO)</span>
+                </div>
+            </div>
+
+            <!-- 右：ナビゲーション＆スイッチボタン -->
+            <nav class="flex items-center gap-4 sm:gap-6 font-mono text-xs font-bold">
+                <a href="#specs" class="hidden sm:inline hover:text-hazard transition-colors">01.SYSTEM</a>
+                <a href="#gear" class="hidden sm:inline hover:text-hazard transition-colors">02.WEAPONS</a>
+                <a href="#entry" class="bg-hazard text-white px-4 py-2 uppercase tracking-wider hover:bg-steel transition-colors">
+                    TRIAL ENTRY [体験]
+                </a>
+            </nav>
+        </header>
+
+        <!-- ==========================================
+             MAIN CHASSIS:
+             無骨な機能美と構造力学を感じさせるグリッドレイアウト
+             ========================================== -->
+        <main class="flex-grow grid grid-cols-1 lg:grid-cols-12">
+            
+            <!-- 左セクション（7カラム）：主装甲パネル風のタイポグラフィ＆概要 -->
+            <div class="lg:col-span-7 p-6 sm:p-10 lg:p-12 border-b-2 lg:border-b-0 lg:border-r-2 border-steel flex flex-col justify-between relative">
+                
+                <!-- 四隅のリベット -->
+                <span class="rivet absolute top-3 left-3"></span>
+                <span class="rivet absolute top-3 right-3"></span>
+                <span class="rivet absolute bottom-3 left-3"></span>
+                <span class="rivet absolute bottom-3 right-3"></span>
+
+                <div>
+                    <!-- キャタピラ（無限軌道）バー装飾 -->
+                    <div class="flex items-center gap-3 mb-6">
+                        <div class="h-2.5 w-20 tread-pattern opacity-80"></div>
+                        <span class="font-mono text-[11px] font-bold tracking-widest text-olive uppercase">
+                            ALL-TERRAIN COMBAT MECHANICS
+                        </span>
+                    </div>
+
+                    <!-- インダストリアル大見出し -->
+                    <h1 class="font-mech font-bold text-4xl sm:text-6xl xl:text-[4.25rem] leading-[0.95] tracking-tight text-steel uppercase mb-6">
+                        STRUCTURAL<br>
+                        <span class="text-olive">COMBAT</span><br>
+                        ARCHITECTURE.
+                    </h1>
+
+                    <p class="font-sans-jp text-sm sm:text-base text-steel/85 leading-relaxed max-w-lg mb-8 border-l-4 border-olive pl-4">
+                        いかなる体勢・距離からも破綻しない強固なボディメカニクスと、武器から素手まで一貫した合理的な操作体系。真狩京都は、実戦的フィリピン武術カリの原理をゼロから構築するトレーニング機関です。
+                    </p>
+                </div>
+
+                <!-- 下部コントロールパネル -->
+                <div class="pt-6 border-t border-steel/20 flex flex-wrap items-center justify-between gap-4">
+                    <div class="flex flex-wrap items-center gap-3">
+                        <a href="#entry" class="chamfer-box bg-steel text-plate font-mono font-bold text-xs sm:text-sm px-7 py-4 tracking-wider hover:bg-olive transition-colors">
+                            ► INITIATE TRIAL SESSION
+                        </a>
+                        <a href="#specs" class="border-2 border-steel text-steel font-mono font-bold text-xs sm:text-sm px-5 py-3.5 hover:bg-alloy transition-colors">
+                            MANUAL / 稽古要項
+                        </a>
+                    </div>
+
+                    <div class="font-mono text-[11px] text-steel/60 text-right">
+                        <div>WEIGHT CLASS: ALL</div>
+                        <div>EXP REQUIRED: NONE</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 右セクション（5カラム）：照準器・トライアングル設計図＆モジュール仕様 -->
+            <div class="lg:col-span-5 flex flex-col justify-between bg-alloy/60">
+                
+                <!-- 上部：HUD・照準器風のトライアングル設計図 -->
+                <div class="p-6 sm:p-8 border-b-2 border-steel flex-grow flex flex-col justify-between relative">
+                    <div class="flex justify-between items-center font-mono text-[11px] font-bold text-steel/70">
+                        <span>FIG 01. FOOTWORK TRIANGLE</span>
+                        <span class="text-hazard">[ACTIVE]</span>
+                    </div>
+
+                    <!-- 精密機器風の1重トライアングル図面 -->
+                    <div class="my-4 flex items-center justify-center">
+                        <svg class="w-full max-w-[260px] h-44" viewBox="0 0 260 180">
+                            <!-- 外周の照準目盛り -->
+                            <line x1="130" y1="5" x2="130" y2="18" stroke="#1C1E1C" stroke-width="1.5" />
+                            <line x1="130" y1="162" x2="130" y2="175" stroke="#1C1E1C" stroke-width="1.5" />
+                            <line x1="25" y1="90" x2="38" y2="90" stroke="#1C1E1C" stroke-width="1.5" />
+                            <line x1="222" y1="90" x2="235" y2="90" stroke="#1C1E1C" stroke-width="1.5" />
+                            
+                            <!-- 1重のメイン三角形（装甲フレーム） -->
+                            <polygon points="130,22 220,152 40,152" fill="none" stroke="#1C1E1C" stroke-width="2.5" />
+                            <!-- 頂点ノード -->
+                            <rect x="126" y="18" width="8" height="8" fill="#D9531E" />
+                            <rect x="216" y="148" width="8" height="8" fill="#4B5342" />
+                            <rect x="36" y="148" width="8" height="8" fill="#4B5342" />
+                            
+                            <!-- 中心のクロスヘア -->
+                            <circle cx="130" cy="105" r="18" fill="none" stroke="#4B5342" stroke-width="1" stroke-dasharray="3 3" />
+                            <line x1="122" y1="105" x2="138" y2="105" stroke="#D9531E" stroke-width="1.5" />
+                            <line x1="130" y1="97" x2="130" y2="113" stroke="#D9531E" stroke-width="1.5" />
+                        </svg>
+                    </div>
+
+                    <div class="font-mono text-[11px] text-steel/80 flex justify-between border-t border-steel/20 pt-2">
+                        <span>ANGLE: 45° / 90°</span>
+                        <span>AXIS: CENTERED</span>
+                    </div>
+                </div>
+
+                <!-- 下部：3つの装備・カリキュラム仕様テーブル -->
+                <div class="divide-y-2 divide-steel font-mono">
+                    <div class="p-4 sm:px-6 flex items-center justify-between hover:bg-plate transition-colors">
+                        <div>
+                            <span class="text-[10px] text-hazard font-bold block">MODULE 01</span>
+                            <span class="font-mech font-bold text-base text-steel">SINGLE & DOUBLE STICK</span>
+                        </div>
+                        <span class="font-sans-jp text-xs font-bold text-steel/70">ラタン棍術</span>
+                    </div>
+                    <div class="p-4 sm:px-6 flex items-center justify-between hover:bg-plate transition-colors">
+                        <div>
+                            <span class="text-[10px] text-olive font-bold block">MODULE 02</span>
+                            <span class="font-mech font-bold text-base text-steel">EDGED WEAPON DEFENSE</span>
+                        </div>
+                        <span class="font-sans-jp text-xs font-bold text-steel/70">対刃物・短剣操作</span>
+                    </div>
+                    <div class="p-4 sm:px-6 flex items-center justify-between hover:bg-plate transition-colors">
+                        <div>
+                            <span class="text-[10px] text-steel/60 font-bold block">MODULE 03</span>
+                            <span class="font-mech font-bold text-base text-steel">PANANTUKAN / EMPTY HAND</span>
+                        </div>
+                        <span class="font-sans-jp text-xs font-bold text-steel/70">素手打撃・関節制御</span>
+                    </div>
+                </div>
+
+            </div>
+
+        </main>
+
+        <!-- ==========================================
+             BOTTOM CHASSIS BAR:
+             無限軌道（キャタピラ）風フッター
+             ========================================== -->
+        <footer class="border-t-2 border-steel bg-steel text-plate px-4 sm:px-6 py-2.5 flex flex-col sm:flex-row items-center justify-between gap-2 font-mono text-[11px]">
+            <div class="flex items-center gap-3">
+                <span class="bg-hazard text-white px-1.5 py-0.5 font-bold text-[10px]">READY</span>
+                <span>KYOTO CITY TRAINING FACILITY — WEEKLY SESSIONS</span>
+            </div>
+            <div class="text-plate/70">
+                SPEC. 2026 // KYOTO SHIN KALI (真狩京都)
+            </div>
+        </footer>
+
+    </div>
+
+</body>
+</html>

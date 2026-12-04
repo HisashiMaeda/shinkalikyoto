@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KYOTO SHIN KALI — 真狩京都 | Classical Grimoire & Journey Style</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Cinzel, Cormorant Garamond, Shippori Mincho -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400&family=Shippori+Mincho:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'cinzel': ['"Cinzel"', 'serif'],
+                        'garamond': ['"Cormorant Garamond"', 'serif'],
+                        'mincho': ['"Shippori Mincho"', 'serif'],
+                    },
+                    colors: {
+                        'parchment': '#F7F5EE',   /* 古文書・羊皮紙のような温かく明るいアイボリー */
+                        'meadow': '#EEF1EC',      /* 静かな草原の朝の霧のような淡いライトグレーグリーン */
+                        'forest': '#2C3632',      /* 深い森の樹皮のような穏やかなダークチャコール */
+                        'moonflower': '#5B7C99',  /* 蒼月草（そうげつそう）の静かで澄んだブルー */
+                        'brass': '#A38A5C',       /* 古い魔導書の金具のような落ち着いたアンティークゴールド */
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #F7F5EE;
+            color: #2C3632;
+            overflow-x: hidden;
+        }
+
+        /* 古文書の二重枠線（オーナメントフレーム） */
+        .grimoire-frame {
+            border: 1px solid rgba(163, 138, 92, 0.45);
+            position: relative;
+        }
+        .grimoire-frame::after {
+            content: '';
+            position: absolute;
+            inset: 5px;
+            border: 1px solid rgba(163, 138, 92, 0.25);
+            pointer-events: none;
+        }
+
+        /* 蒼月草の花びら・星のきらめき風の控えめな浮遊アニメーション */
+        @keyframes gentleFloat {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-6px); }
+        }
+        .float-slow {
+            animation: gentleFloat 6s ease-in-out infinite;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between p-4 sm:p-8 lg:p-10 selection:bg-moonflower selection:text-white">
+
+    <!-- ==========================================
+         TOP HEADER:
+         旅の記録・魔導書の章立てのような静かなヘッダー
+         ========================================== -->
+    <header class="max-w-6xl w-full mx-auto pb-5 border-b border-brass/30 flex flex-wrap items-center justify-between gap-4 relative z-10">
+        
+        <!-- 左：エンブレム＆タイトル -->
+        <div class="flex items-center gap-3.5">
+            <!-- 蒼月草と杖をモチーフにしたミニマルな紋章 -->
+            <div class="w-8 h-8 rounded-full border border-brass/60 flex items-center justify-center bg-meadow">
+                <svg class="w-4 h-4 text-moonflower" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                    <path d="M12 3L14.5 9.5L21 12L14.5 14.5L12 21L9.5 14.5L3 12L9.5 9.5L12 3Z" />
+                </svg>
+            </div>
+            <div>
+                <a href="#" class="font-cinzel text-lg sm:text-xl font-semibold tracking-[0.18em] text-forest block leading-none">
+                    KYOTO SHIN KALI
+                </a>
+                <span class="font-mincho text-[11px] tracking-[0.25em] text-brass mt-1 block">
+                    真狩京都 — 古都に息づく武術の記録
+                </span>
+            </div>
+        </div>
+
+        <!-- 右：静かなテキストリンク -->
+        <nav class="flex items-center gap-6 sm:gap-8 font-mincho text-xs sm:text-sm tracking-[0.15em] text-forest/80">
+            <a href="#philosophy" class="hidden md:inline hover:text-moonflower transition-colors">理を知る</a>
+            <a href="#arts" class="hidden md:inline hover:text-moonflower transition-colors">三つの型</a>
+            <a href="#journey" class="px-5 py-2 border border-moonflower/50 text-moonflower hover:bg-moonflower hover:text-parchment transition-colors rounded-sm">
+                門を叩く
+            </a>
+        </nav>
+    </header>
+
+    <!-- ==========================================
+         MAIN CONTENT:
+         古文書（グリモワール）の挿絵と余白の美しさを活かした構成
+         ========================================== -->
+    <main class="max-w-6xl w-full mx-auto my-8 sm:my-12 flex-grow grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+        
+        <!-- 左カラム（6カラム）：魔法陣・古文書の挿絵風の1重トライアングル図譜 -->
+        <section class="lg:col-span-6 order-2 lg:order-1">
+            <div class="grimoire-frame bg-meadow/60 p-8 sm:p-12 flex flex-col items-center justify-center text-center">
+                
+                <!-- 上部の章表記 -->
+                <div class="font-garamond italic text-sm tracking-[0.2em] text-brass mb-6">
+                    Chapter I — The Geometry of Flow
+                </div>
+
+                <!-- 魔導書の図譜のような繊細な1重トライアングルと蒼月草のモチーフ -->
+                <div class="relative w-full max-w-[290px] h-60 flex items-center justify-center float-slow">
+                    <svg class="w-full h-full" viewBox="0 0 280 240" fill="none">
+                        <!-- 外周の繊細な天球儀サークル -->
+                        <circle cx="140" cy="125" r="98" stroke="#A38A5C" stroke-width="0.8" stroke-dasharray="3 3" />
+                        <circle cx="140" cy="125" r="88" stroke="#5B7C99" stroke-width="0.6" stroke-opacity="0.5" />
+                        
+                        <!-- 1重のメイン三角形（武術の理） -->
+                        <polygon points="140,32 222,175 58,175" stroke="#2C3632" stroke-width="1.2" fill="#F7F5EE" fill-opacity="0.65" />
+                        
+                        <!-- 頂点に咲く小さな四弁花（蒼月草モチーフ） -->
+                        <g transform="translate(140, 32)">
+                            <circle cx="0" cy="0" r="3" fill="#5B7C99" />
+                            <circle cx="0" cy="-6" r="2" fill="#5B7C99" fill-opacity="0.6" />
+                            <circle cx="0" cy="6" r="2" fill="#5B7C99" fill-opacity="0.6" />
+                            <circle cx="-6" cy="0" r="2" fill="#5B7C99" fill-opacity="0.6" />
+                            <circle cx="6" cy="0" r="2" fill="#5B7C99" fill-opacity="0.6" />
+                        </g>
+                        <circle cx="222" cy="175" r="3" fill="#A38A5C" />
+                        <circle cx="58" cy="175" r="3" fill="#A38A5C" />
+
+                        <!-- 中央の静かな刻印 -->
+                        <text x="140" y="132" text-anchor="middle" font-family="'Cinzel', serif" font-size="22" font-weight="600" letter-spacing="6" fill="#2C3632">KALI</text>
+                        <text x="140" y="150" text-anchor="middle" font-family="'Cormorant Garamond', serif" font-style="italic" font-size="11" letter-spacing="2" fill="#5B7C99">Arnis • Eskrima</text>
+                    </svg>
+                </div>
+
+                <!-- 図譜のキャプション -->
+                <p class="font-mincho text-xs text-forest/70 tracking-[0.15em] leading-relaxed mt-4 max-w-xs">
+                    「形を覚え、やがて形を忘れる。」<br>
+                    三角形の歩法と流麗な軌道が、あらゆる武器と素手をひとつに繋ぐ。
+                </p>
+            </div>
+        </section>
+
+        <!-- 右カラム（6カラム）：静謐な物語の序章と3つの教え -->
+        <section class="lg:col-span-6 order-1 lg:order-2 flex flex-col justify-center">
+            
+            <div class="flex items-center gap-3 mb-4">
+                <span class="w-8 h-[1px] bg-brass"></span>
+                <span class="font-cinzel text-xs tracking-[0.25em] text-brass uppercase">
+                    Traditional Martial Arts in Kyoto
+                </span>
+            </div>
+
+            <!-- メインタイトル：落ち着きと気品のあるセリフ＆明朝 -->
+            <h1 class="font-cinzel text-4xl sm:text-5xl xl:text-[3.4rem] font-semibold leading-[1.18] tracking-wide text-forest mb-6">
+                A Quiet Journey<br>
+                Into <span class="text-moonflower italic font-garamond font-normal text-5xl sm:text-6xl">Living</span> Blade.
+            </h1>
+
+            <!-- 物語の一節のようなリード文 -->
+            <p class="font-mincho text-sm sm:text-base text-forest/85 leading-[2.1] tracking-wider mb-8">
+                長い年月をかけて磨かれてきたフィリピン伝統武術「カリ」。<br class="hidden sm:inline">
+                それは単なる力比べではなく、自然の理に逆らわず、<br class="hidden sm:inline">
+                杖のひと振りから素手の捌きまでを淀みなく繋ぐ静かな技法です。<br class="hidden sm:inline">
+                四季が移ろう京都の地で、一歩ずつその深淵を歩みませんか。
+            </p>
+
+            <!-- 3つの教え（古文書の目次風リスト） -->
+            <div class="border-t border-b border-brass/30 py-4 mb-8 space-y-3 font-mincho text-xs sm:text-sm">
+                <div class="flex items-baseline justify-between">
+                    <span class="text-forest font-medium"><span class="font-cinzel text-brass mr-2.5">I.</span> 杖と棍の理（Rattan Stick）</span>
+                    <span class="text-forest/55 text-xs">流れと間合いを養う</span>
+                </div>
+                <div class="flex items-baseline justify-between">
+                    <span class="text-forest font-medium"><span class="font-cinzel text-brass mr-2.5">II.</span> 短剣の軌道（Blade &amp; Dagger）</span>
+                    <span class="text-forest/55 text-xs">鋭さと護身の意識</span>
+                </div>
+                <div class="flex items-baseline justify-between">
+                    <span class="text-forest font-medium"><span class="font-cinzel text-brass mr-2.5">III.</span> 素手の調和（Empty Hand）</span>
+                    <span class="text-forest/55 text-xs">武器の理を身体へ還す</span>
+                </div>
+            </div>
+
+            <!-- アクションボタン -->
+            <div class="flex flex-wrap items-center gap-5">
+                <a href="#journey" class="bg-forest text-parchment font-mincho text-xs sm:text-sm tracking-[0.2em] px-8 py-4 hover:bg-moonflower transition-colors rounded-sm">
+                    体験稽古を申し込む
+                </a>
+                <span class="font-mincho text-xs text-forest/60 tracking-wider">
+                    ※ 初めての方も、静かな環境で基礎から学べます。
+                </span>
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- ==========================================
+         BOTTOM FOOTER:
+         旅のしおりのような控えめなフッター
+         ========================================== -->
+    <footer class="max-w-6xl w-full mx-auto pt-4 border-t border-brass/30 flex flex-col sm:flex-row items-center justify-between gap-2 font-mincho text-xs text-forest/65 tracking-[0.15em]">
+        <div>
+            KYOTO SHIN KALI — 真狩京都武術会
+        </div>
+        <div class="font-garamond italic text-sm text-brass">
+            Every step is part of the journey.
+        </div>
+    </footer>
+
+</body>
+</html>

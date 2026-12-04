@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KYOTO SHIN KALI — 真狩京都 | Stylish Assassin × Bridal Pop Style</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Syne, Montserrat, Noto Sans JP -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,700;0,900;1,800&family=Noto+Sans+JP:wght@500;700;900&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'syne': ['"Syne"', 'sans-serif'],
+                        'montserrat': ['"Montserrat"', 'sans-serif'],
+                        'jp': ['"Noto Sans JP"', 'sans-serif'],
+                    },
+                    colors: {
+                        'ivory': '#FAF9F6',       /* ブライダル招待状のような上品なホワイト */
+                        'velvet': '#1E1B2E',      /* スーツの仕立てのような深いダークネイビー */
+                        'toxic': '#7C3AED',       /* 毒使い（トキシン）を象徴するソリッドなロイヤルパープル */
+                        'rose': '#E11D48',        /* ブーケと情熱・婚活を象徴するクリムゾンローズ */
+                        'champagne': '#D97706',   /* 結婚指輪・ゴールド箔のようなアンバーゴールド */
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #FAF9F6;
+            color: #1E1B2E;
+            overflow-x: hidden;
+            /* ファッション誌×標的スコープの繊細なドットパターン */
+            background-image: radial-gradient(rgba(124, 58, 237, 0.14) 1px, transparent 1px);
+            background-size: 20px 20px;
+        }
+
+        /* スタイリッシュなハードシャドウカード（ポップ＆シャープ） */
+        .editorial-card {
+            border: 2px solid #1E1B2E;
+            box-shadow: 6px 6px 0px #1E1B2E;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .editorial-card:hover {
+            transform: translate(-2px, -2px);
+            box-shadow: 8px 8px 0px #7C3AED;
+        }
+
+        /* 斜めリボン風の装飾ラベル */
+        .ribbon-tag {
+            clip-path: polygon(0 0, 100% 0, 94% 50%, 100% 100%, 0 100%, 6% 50%);
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between p-4 sm:p-8 lg:p-10 selection:bg-rose selection:text-white">
+
+    <!-- ==========================================
+         TOP HEADER:
+         ファッション誌のカバー＆ターゲットファイル風ヘッダー
+         ========================================== -->
+    <header class="max-w-7xl w-full mx-auto bg-white border-2 border-velvet px-5 py-3.5 flex flex-wrap items-center justify-between gap-4 relative z-20">
+        
+        <!-- 左：ブランドロゴ＋ブライダル＆トキシン風バッジ -->
+        <div class="flex items-center gap-3">
+            <!-- クロスした2本の武器×ダイヤモンドリングのアイコン -->
+            <div class="w-9 h-9 bg-toxic text-white flex items-center justify-center border-2 border-velvet rotate-45">
+                <span class="-rotate-45 font-syne font-extrabold text-sm">K</span>
+            </div>
+            <div class="ml-1">
+                <a href="#" class="font-syne text-xl sm:text-2xl font-extrabold tracking-tight text-velvet leading-none block">
+                    KYOTO SHIN KALI
+                </a>
+                <span class="font-jp text-[10px] font-bold tracking-[0.2em] text-rose block mt-0.5">
+                    真狩京都 // 伝統武術×モダン・アクション
+                </span>
+            </div>
+        </div>
+
+        <!-- 中央：ポップなキャッチコピー帯（PC表示） -->
+        <div class="hidden xl:flex items-center gap-2 font-montserrat text-xs font-extrabold tracking-widest uppercase text-velvet/70">
+            <span class="text-toxic">★</span>
+            <span>DEADLY PRECISION</span>
+            <span class="text-rose">♥</span>
+            <span>ELEGANT FLOW</span>
+            <span class="text-toxic">★</span>
+        </div>
+
+        <!-- 右：ナビゲーション＆CTA -->
+        <nav class="flex items-center gap-5 font-jp text-xs sm:text-sm font-bold">
+            <a href="#profile" class="hidden md:inline hover:text-toxic transition-colors">稽古の流儀</a>
+            <a href="#weapons" class="hidden md:inline hover:text-rose transition-colors">三つの武器</a>
+            <a href="#join" class="bg-rose text-white border-2 border-velvet px-5 py-2 hover:bg-velvet transition-colors tracking-wider">
+                体験予約 ♥
+            </a>
+        </nav>
+    </header>
+
+    <!-- ==========================================
+         MAIN CONTENT:
+         「殺し屋の鋭利な技術」×「ブライダル・ファッション誌の華やかさ」
+         ========================================== -->
+    <main class="max-w-7xl w-full mx-auto my-6 sm:my-10 flex-grow grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        
+        <!-- 左カラム（7カラム）：ファッション誌の表紙のような大胆タイポ＆キャッチ -->
+        <section class="lg:col-span-7 flex flex-col justify-center">
+            
+            <!-- 上部リボンラベル -->
+            <div class="inline-block w-fit bg-toxic text-white font-montserrat font-extrabold text-xs tracking-[0.2em] uppercase px-6 py-1.5 mb-5 ribbon-tag">
+                SPECIAL ISSUE : KYOTO MARTIAL ARTS
+            </div>
+
+            <!-- メインタイトル：スーツのキレとポップな色使い -->
+            <h1 class="font-syne text-5xl sm:text-7xl xl:text-[5.2rem] font-extrabold leading-[0.95] tracking-tight text-velvet mb-6">
+                SHARP<br>
+                <span class="text-toxic">TECHNIQUE,</span><br>
+                <span class="text-rose italic font-montserrat font-black">PURE</span> FLOW.
+            </h1>
+
+            <!-- キャッチコピー＆リード文 -->
+            <div class="bg-white border-2 border-velvet p-5 sm:p-6 mb-7 relative">
+                <!-- 右上のハート×クロスヘア装飾 -->
+                <span class="absolute -top-3.5 right-4 bg-champagne text-white font-montserrat font-extrabold text-[10px] tracking-widest px-3 py-0.5 border border-velvet">
+                    TARGET : SELF-MASTERY
+                </span>
+
+                <p class="font-jp text-lg sm:text-xl font-black text-velvet mb-2">
+                    「その一撃は、華麗に、そして確実に。」
+                </p>
+                <p class="font-jp text-xs sm:text-sm font-medium text-velvet/80 leading-relaxed">
+                    フィリピン伝統武術「カリ」は、スティック・短剣・素手を自在に操る究極の実戦技術。<br class="hidden sm:inline">
+                    無駄を削ぎ落としたプロフェッショナルの捌きと、心身を磨く洗練された稽古を京都で体験しよう。
+                </p>
+            </div>
+
+            <!-- アクションボタン群 -->
+            <div class="flex flex-wrap items-center gap-4">
+                <a href="#join" class="editorial-card bg-velvet text-white font-jp font-bold text-sm px-8 py-4 flex items-center gap-3">
+                    <span>初回体験に申し込む</span>
+                    <span class="text-rose text-lg leading-none">→</span>
+                </a>
+                <div class="font-jp text-xs font-bold text-velvet/70 border-l-2 border-rose pl-3">
+                    初心者・運動未経験大歓迎<br>
+                    <span class="text-toxic">KYOTO DOJO // 毎週開催</span>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- 右カラム（5カラム）：プロフィールカード×1重トライアングル図解 -->
+        <section class="lg:col-span-5">
+            <div class="editorial-card bg-white p-6 sm:p-8 relative">
+                
+                <!-- カード上部のファイル番号＆ステータス -->
+                <div class="flex items-center justify-between border-b-2 border-velvet pb-3 mb-6">
+                    <span class="font-montserrat font-black text-xs tracking-widest text-toxic">
+                        FILE NO. 01 // KALI SYSTEM
+                    </span>
+                    <span class="bg-rose/10 text-rose border border-rose px-2.5 py-0.5 font-montserrat font-extrabold text-[10px]">
+                        ACTIVE
+                    </span>
+                </div>
+
+                <!-- 1重トライアングル×ターゲットスコープ×ローズの幾何学ビジュアル -->
+                <div class="relative w-full h-56 bg-ivory border-2 border-velvet mb-6 flex items-center justify-center overflow-hidden">
+                    <svg class="w-64 h-52" viewBox="0 0 260 210" fill="none">
+                        <!-- スコープの十字線 -->
+                        <line x1="130" y1="10" x2="130" y2="200" stroke="#1E1B2E" stroke-width="1" stroke-dasharray="4 4" stroke-opacity="0.3" />
+                        <line x1="20" y1="105" x2="240" y2="105" stroke="#1E1B2E" stroke-width="1" stroke-dasharray="4 4" stroke-opacity="0.3" />
+                        
+                        <!-- 1重のメイン三角形（シャープなパープル＆ネイビー） -->
+                        <polygon points="130,22 215,172 45,172" stroke="#1E1B2E" stroke-width="3" fill="#FFFFFF" />
+                        
+                        <!-- 3頂点のアクセント（毒のパープル・薔薇のローズ・金のシャンパン） -->
+                        <circle cx="130" cy="22" r="7" fill="#E11D48" stroke="#1E1B2E" stroke-width="2" />
+                        <circle cx="215" cy="172" r="7" fill="#7C3AED" stroke="#1E1B2E" stroke-width="2" />
+                        <circle cx="45" cy="172" r="7" fill="#D97706" stroke="#1E1B2E" stroke-width="2" />
+
+                        <!-- 中央のタイポグラフィ -->
+                        <text x="130" y="118" text-anchor="middle" font-family="'Syne', sans-serif" font-size="30" font-weight="800" fill="#1E1B2E">KALI</text>
+                        <text x="130" y="138" text-anchor="middle" font-family="'Montserrat', sans-serif" font-size="9" font-weight="800" letter-spacing="3" fill="#7C3AED">TRIPLE ART</text>
+                    </svg>
+                </div>
+
+                <!-- 3つのスキル・スペック表 -->
+                <div class="space-y-3 font-jp">
+                    <div class="flex items-center justify-between bg-ivory px-3.5 py-2.5 border border-velvet">
+                        <div class="flex items-center gap-2.5">
+                            <span class="w-2.5 h-2.5 bg-toxic inline-block"></span>
+                            <span class="font-bold text-xs sm:text-sm">01. STICK（スティック術）</span>
+                        </div>
+                        <span class="font-montserrat font-extrabold text-xs text-toxic">SPEED ★★★★★</span>
+                    </div>
+
+                    <div class="flex items-center justify-between bg-ivory px-3.5 py-2.5 border border-velvet">
+                        <div class="flex items-center gap-2.5">
+                            <span class="w-2.5 h-2.5 bg-rose inline-block"></span>
+                            <span class="font-bold text-xs sm:text-sm">02. BLADE（ナイフ護身術）</span>
+                        </div>
+                        <span class="font-montserrat font-extrabold text-xs text-rose">EDGE ★★★★★</span>
+                    </div>
+
+                    <div class="flex items-center justify-between bg-ivory px-3.5 py-2.5 border border-velvet">
+                        <div class="flex items-center gap-2.5">
+                            <span class="w-2.5 h-2.5 bg-champagne inline-block"></span>
+                            <span class="font-bold text-xs sm:text-sm">03. EMPTY HAND（素手格闘）</span>
+                        </div>
+                        <span class="font-montserrat font-extrabold text-xs text-champagne">FLOW ★★★★★</span>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ==========================================
+         BOTTOM FOOTER:
+         雑誌の奥付＆ネクストミッション風フッター
+         ========================================== -->
+    <footer class="max-w-7xl w-full mx-auto bg-velvet text-white px-5 py-3 flex flex-col sm:flex-row items-center justify-between gap-2 font-montserrat text-[11px] font-bold tracking-widest">
+        <div class="flex items-center gap-2">
+            <span class="text-rose">♥</span>
+            <span>KYOTO SHIN KALI // 真狩京都武術会</span>
+        </div>
+        <div class="text-ivory/70">
+            STYLED FOR MODERN WARRIORS — KYOTO, JAPAN
+        </div>
+    </footer>
+
+</body>
+</html>
